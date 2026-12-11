@@ -1,0 +1,6 @@
+/home/rui/MyJava/programas/eclipse_2025/eclipse/soap-rest-wildfly20/src/main/java/client/RestProdutoClient.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/soap-rest-wildfly20/src/main/java/model/Produto.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/soap-rest-wildfly20/src/main/java/rest/JaxRsApplication.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/soap-rest-wildfly20/src/main/java/rest/ProdutoMockResource.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/soap-rest-wildfly20/src/main/java/soap/ProdutoSoapService.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/soap-rest-wildfly20/src/main/java/soap/ProdutoSoapServiceImpl.java
