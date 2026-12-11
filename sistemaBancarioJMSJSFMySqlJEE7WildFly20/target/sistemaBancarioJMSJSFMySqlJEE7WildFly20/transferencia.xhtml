@@ -1,0 +1,146 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html" 
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core">
+<h:head>
+  <title>Sistema Bancario - JMS + JSF+ MySQL</title>
+</h:head>
+<h:body style="background-color: #f4f6f9; font-family: sans-serif;">
+    <h2>Sistema Bancario - JMS</h2>
+    <h:form id="formTransferencia">
+        <p:growl id="mensagens" showDetail="true" />
+
+        <!-- Formulário de Nova Transferência -->
+        <p:panel header="Nova Transferência Bancária" style="max-width: 650px; margin: 30px auto;">
+            <f:facet name="actions">
+                <p:commandButton value="Nova Conta" icon="pi pi-user-plus"
+                                 type="button" onclick="PF('dlgNovaConta').show();"
+                                 styleClass="ui-button-outlined ui-button-sm" />
+            </f:facet>
+
+            <p:panelGrid columns="2" layout="grid" styleClass="ui-panelgrid-blank" columnClasses="ui-g-4,ui-g-8">
+                <p:outputLabel for="origem" value="Conta de Origem:" />
+                <p:selectOneMenu id="origem" value="#{transferenciaBean.idContaOrigem}" required="true" style="width: 100%;">
+                    <f:selectItem itemLabel="Selecione a conta de origem..." itemValue="#{null}" noSelectionOption="true" />
+                    <f:selectItems value="#{transferenciaBean.contasDisponiveis}" var="c"
+                                   itemLabel="#{c.titular} - #{c.numeroConta} (Saldo: € #{c.saldo})"
+                                   itemValue="#{c.id}" />
+                </p:selectOneMenu>
+
+                <p:outputLabel for="destino" value="Conta de Destino:" />
+                <p:selectOneMenu id="destino" value="#{transferenciaBean.idContaDestino}" required="true" style="width: 100%;">
+                    <f:selectItem itemLabel="Selecione a conta de destino..." itemValue="#{null}" noSelectionOption="true" />
+                    <f:selectItems value="#{transferenciaBean.contasDisponiveis}" var="c"
+                                   itemLabel="#{c.titular} - #{c.numeroConta}"
+                                   itemValue="#{c.id}" />
+                </p:selectOneMenu>
+
+                <p:outputLabel for="valor" value="Valor (€):" />
+                <p:inputNumber id="valor" value="#{transferenciaBean.valor}" symbol="€ " decimalSeparator="," thousandSeparator="." required="true" />
+
+                <p:outputLabel for="dataAgendamento" value="Data de Execução:" />
+                
+                   <p:column headerText="Data Agendada" style="text-align: center; width: 130px;">
+                    <h:outputText value="#{transferenciaBean.dataToStringAgendamento}">
+                        <f:convertDateTime type="Date" pattern="dd/MM/yyyy" />
+                    </h:outputText>
+                </p:column>
+                  <h:outputText id="dataAgendamento" value="#{transferenciaBean.dataToStringAgendamento}">
+                        <f:convertDateTime type="Date" pattern="dd/MM/yyyy" />
+                    </h:outputText>
+            </p:panelGrid>
+
+            <p:commandButton value="Confirmar Operação"
+                             action="#{transferenciaBean.executar}"
+                             update="formTransferencia"
+                             icon="pi pi-send"
+                             style="margin-top: 15px; width: 100%;" />
+        </p:panel>
+
+        <!-- Tabela de Histórico -->
+        <p:panel header="Histórico de Transferências" style="max-width: 1050px; margin: 20px auto;">
+            <f:facet name="actions">
+                <p:commandButton icon="pi pi-refresh" value="Atualizar" action="#{transferenciaBean.carregarDados}" update="formTransferencia" styleClass="ui-button-flat" />
+            </f:facet>
+
+            <p:dataTable id="tabelaHistorico" value="#{transferenciaBean.historico}" var="t"
+                         paginator="true" rows="10" emptyMessage="Nenhuma transferência registada.">
+
+                <p:column headerText="ID" style="width: 55px; text-align: center;">
+                    <h:outputText value="#{t.id}" />
+                </p:column>
+
+                <p:column headerText="Origem">
+                    <h:outputText value="#{t.contaOrigem.titular} (#{t.contaOrigem.numeroConta})" />
+                </p:column>
+
+                <p:column headerText="Destino">
+                    <h:outputText value="#{t.contaDestino.titular} (#{t.contaDestino.numeroConta})" />
+                </p:column>
+
+                <p:column headerText="Valor" style="text-align: right; width: 120px;">
+                    <h:outputText value="#{t.valor}">
+                        <f:convertNumber type="currency" currencySymbol="€ " />
+                    </h:outputText>
+                </p:column>
+
+                <p:column headerText="Data Agendada" style="text-align: center; width: 130px;">
+                    <h:outputText value="#{t.dataToStringAgendamento}">
+                        <f:convertDateTime type="Date" pattern="dd/MM/yyyy" />
+                    </h:outputText>
+                </p:column>
+
+                <p:column headerText="Estado" style="text-align: center; width: 160px;">
+                   <!--  <p:badge value="#{t.status}" severity="#{transferenciaBean.obterCorEstado(t.status)}" /> -->
+                </p:column>
+
+                <p:column headerText="Ações" style="text-align: center; width: 115px;">
+                    <p:commandButton icon="pi pi-times" value="Cancelar"
+                                     action="#{transferenciaBean.cancelar(t.id)}"
+                                     update="formTransferencia"
+                                     process="@this"
+                                     rendered="#{t.status eq 'AGENDADA'}"
+                                     styleClass="ui-button-danger ui-button-outlined ui-button-sm">
+                        <p:confirm header="Confirmar Cancelamento"
+                                   message="Tem a certeza que deseja cancelar a transferência ##{t.id} de € #{t.valor}?"
+                                   icon="pi pi-exclamation-triangle" />
+                    </p:commandButton>
+                </p:column>
+            </p:dataTable>
+        </p:panel>
+
+        <!-- Diálogo Global de Confirmação -->
+        <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" responsive="true" width="380">
+            <p:commandButton value="Não" type="button" styleClass="ui-confirmdialog-no ui-button-flat" />
+            <p:commandButton value="Sim, Cancelar" type="button" styleClass="ui-confirmdialog-yes ui-button-danger" />
+        </p:confirmDialog>
+    </h:form>
+
+    <!-- Modal para Criar Nova Conta Bancária (Form isolado para não interferir na validação da transferência) -->
+    <p:dialog header="Registar Nova Conta Bancária" widgetVar="dlgNovaConta" modal="true" resizable="false" width="450">
+        <h:form id="formNovaConta">
+            <p:panelGrid columns="2" layout="grid" styleClass="ui-panelgrid-blank" columnClasses="ui-g-5,ui-g-7">
+                <p:outputLabel for="numConta" value="Número / IBAN:" />
+                <p:inputText id="numConta" value="#{transferenciaBean.novoNumeroConta}" placeholder="Ex: PT50-0001-3003" required="true" />
+
+                <p:outputLabel for="titular" value="Nome do Titular:" />
+                <p:inputText id="titular" value="#{transferenciaBean.novoTitular}" placeholder="Ex: Carlos Mendes" required="true" />
+
+                <p:outputLabel for="saldoInicial" value="Saldo Inicial (€):" />
+                <p:inputNumber id="saldoInicial" value="#{transferenciaBean.novoSaldo}" symbol="€ " decimalSeparator="," thousandSeparator="." minValue="0" required="true" />
+            </p:panelGrid>
+
+            <div style="text-align: right; margin-top: 15px;">
+                <p:commandButton value="Cancelar" type="button" onclick="PF('dlgNovaConta').hide();" styleClass="ui-button-flat" />
+                <p:commandButton value="Guardar Conta"
+                                 action="#{transferenciaBean.salvarNovaConta}"
+                                 update=":formTransferencia:origem :formTransferencia:destino :formTransferencia:mensagens"
+                                 oncomplete="if (!args.validationFailed) PF('dlgNovaConta').hide();"
+                                 icon="pi pi-check" />
+            </div>
+        </h:form>
+    </p:dialog>
+</h:body>
+</html>

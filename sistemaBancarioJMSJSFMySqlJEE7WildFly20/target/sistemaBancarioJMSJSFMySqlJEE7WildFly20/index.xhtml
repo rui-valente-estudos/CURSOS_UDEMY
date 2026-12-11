@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html" 
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core">
+<h:head>
+  <title>Sistema Bancario - JMS + JSF+ MySQL</title>
+</h:head>
+<h:body>
+    <h2>Sistema Bancario - JMS</h2>
+        <h:form>
+            <h:panelGrid columns="2" id="panelDados">
+             	<h:messages style="color: green;" />
+                <p:outputLabel for="msg" value="Digite sua mensagem:" />
+                <p:inputText id="msg" />
+
+                <h:column />
+                <p:commandButton icon="ui-icon-key" value="Registar Conta" />
+            </h:panelGrid>
+            <p:separator />
+        </h:form>
+    </h:body>
+</html>
