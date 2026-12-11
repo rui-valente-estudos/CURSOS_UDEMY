@@ -1,0 +1,16 @@
+/home/rui/MyJava/programas/eclipse_2025/eclipse/ConcessionarioAuto/src/main/java/ConcessionarioAuto/ConcessionarioAuto/JAXRSConfiguration.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/ConcessionarioAuto/src/main/java/ConcessionarioAuto/ConcessionarioAuto/resources/JavaEE8Resource.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/ConcessionarioAuto/src/main/java/pt/concessionario/filter/AuthFilter.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/ConcessionarioAuto/src/main/java/pt/concessionario/filter/NoCacheFilter.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/ConcessionarioAuto/src/main/java/pt/concessionario/messaging/EncomendaJMSListener.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/ConcessionarioAuto/src/main/java/pt/concessionario/messaging/KafkaEncomendaConsumer.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/ConcessionarioAuto/src/main/java/pt/concessionario/model/Carro.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/ConcessionarioAuto/src/main/java/pt/concessionario/model/Cliente.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/ConcessionarioAuto/src/main/java/pt/concessionario/model/Encomenda.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/ConcessionarioAuto/src/main/java/pt/concessionario/model/Fatura.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/ConcessionarioAuto/src/main/java/pt/concessionario/model/Utilizador.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/ConcessionarioAuto/src/main/java/pt/concessionario/service/AuthService.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/ConcessionarioAuto/src/main/java/pt/concessionario/service/EncomendaService.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/ConcessionarioAuto/src/main/java/pt/concessionario/service/FaturacaoService.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/ConcessionarioAuto/src/main/java/pt/concessionario/web/AuthBean.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/ConcessionarioAuto/src/main/java/pt/concessionario/web/VendaBean.java

@@ -1,0 +1,267 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core">
+	
+<h:head>
+	<title>Concessionário Auto - Vendas &amp; Encomendas</title>
+</h:head>
+ <h:body style="margin: 15px; background-color: #f8f9fa;">
+
+	<!-- Notificações globais para todos os formulários -->
+	<p:growl id="msgs" showDetail="true" />
+
+	<!-- BARRA SUPERIOR COM IDENTIFICAÇÃO E LOGOUT (VIA AUTHBEAN) -->
+	<h:form id="formHeader">
+		<p:toolbar style="margin-bottom: 15px;">
+			<f:facet name="left">
+				<i class="pi pi-car" style="font-size: 1.4rem; margin-right: 10px; vertical-align: middle;"></i>
+				<h:outputText value="Concessionário Auto"
+					style="font-weight: bold; font-size: 1.2rem; margin-right: 20px;" />
+				<p:tag value="#{authBean.utilizadorLogado.username} (#{authBean.utilizadorLogado.role})" 
+				icon="pi pi-user" severity="info" />
+			</f:facet>
+			<f:facet name="right">
+				<p:commandButton value="Sair" action="#{authBean.logout}" icon="pi pi-sign-out" immediate="true"
+					styleClass="ui-button-danger" />
+			</f:facet>
+		</p:toolbar>
+	</h:form>
+
+	<!-- PAINEL PRINCIPAL DE ABAS -->
+	<p:tabView id="tabViewPrincipal">
+
+		<!-- ABA 1: REGISTAR ENCOMENDA -->
+		<p:tab title="Nova Encomenda">
+			<h:form id="formEncomenda">
+				<p:panelGrid columns="2" layout="grid" styleClass="ui-noborder">
+					<p:outputLabel for="selCliente" value="Cliente:"
+						rendered="#{authBean.vendedor}" />
+					<p:selectOneMenu id="selCliente"
+						value="#{vendaBean.clienteSelecionadoId}" required="true"
+						requiredMessage="Selecione um cliente."
+						rendered="#{authBean.vendedor}">
+						<f:selectItem itemLabel="Selecione o cliente..." itemValue="" />
+						<f:selectItems value="#{vendaBean.clientes}" var="cl"
+							itemLabel="#{cl.nome} (NIF: #{cl.nif})" itemValue="#{cl.id}" />
+					</p:selectOneMenu>
+
+					<p:outputLabel for="selCarro" value="Viatura:" />
+					<p:selectOneMenu id="selCarro"
+						value="#{vendaBean.carroSelecionadoId}" required="true"
+						requiredMessage="Selecione uma viatura.">
+						<f:selectItem itemLabel="Selecione uma viatura..." itemValue="" />
+						<f:selectItems value="#{vendaBean.carros}" var="c"
+							itemLabel="#{c.marca} #{c.modelo} [#{c.combustivel}] - #{c.preco} € (Stock: #{c.stock})"
+							itemValue="#{c.id}" />
+					</p:selectOneMenu>
+				</p:panelGrid>
+				<br />
+				<p:commandButton value="Finalizar Encomenda"
+					action="#{vendaBean.efetuarEncomenda}"
+					update=":msgs :tabViewPrincipal" icon="pi pi-check"
+					styleClass="ui-button-success" />
+			</h:form>
+		</p:tab>
+
+		<!-- ABA 2: HISTÓRICO DE ENCOMENDAS -->
+		<p:tab title="Encomendas Realizadas">
+			<h:form id="formHistorico">
+				<p:dataTable id="tabelaEncomendas" value="#{vendaBean.encomendas}"
+					var="enc" paginator="true" rows="10"
+					emptyMessage="Nenhuma encomenda registada.">
+					<p:column headerText="ID" sortBy="#{enc.id}" style="width:60px;">
+						<h:outputText value="#{enc.id}" />
+					</p:column>
+					<p:column headerText="Data" sortBy="#{enc.dataEncomenda}">
+						<h:outputText value="#{enc.dataEncomenda}" />
+					</p:column>
+					<p:column headerText="Cliente" filterBy="#{enc.cliente.nome}"
+						filterMatchMode="contains">
+						<h:outputText value="#{enc.cliente.nome}" />
+					</p:column>
+					<p:column headerText="Viatura">
+						<h:outputText value="#{enc.carro.marca} #{enc.carro.modelo}" />
+					</p:column>
+					<p:column headerText="Valor">
+						<h:outputText value="#{enc.valorTotal} €" />
+					</p:column>
+					<p:column headerText="Vendedor">
+						<h:outputText
+							value="#{enc.vendedor != null ? enc.vendedor.username : 'Online'}" />
+					</p:column>
+					<p:column headerText="Estado">
+						<p:tag value="#{enc.estado}"
+							severity="#{enc.estado eq 'CONFIRMADA' or enc.estado eq 'ENTREGUE' ? 'success' : (enc.estado eq 'CANCELADA' ? 'danger' : 'warning')}" />
+					</p:column>
+				</p:dataTable>
+			</h:form>
+		</p:tab>
+
+		<!-- ABA 3: CATÁLOGO DE VIATURAS -->
+		<p:tab title="Gestão de Viaturas" rendered="#{authBean.vendedor}">
+			<h:form id="formCarros">
+				<p:panelGrid columns="6" layout="grid" styleClass="ui-noborder">
+					<p:inputText placeholder="Marca"
+						value="#{vendaBean.novoCarro.marca}" required="true" />
+					<p:inputText placeholder="Modelo"
+						value="#{vendaBean.novoCarro.modelo}" required="true" />
+					<p:inputNumber placeholder="Ano" value="#{vendaBean.novoCarro.ano}"
+						decimalPlaces="0" thousandSeparator="" required="true" />
+					<p:selectOneMenu value="#{vendaBean.novoCarro.combustivel}">
+						<f:selectItem itemLabel="Gasolina" itemValue="Gasolina" />
+						<f:selectItem itemLabel="Diesel" itemValue="Diesel" />
+						<f:selectItem itemLabel="Elétrico" itemValue="Elétrico" />
+						<f:selectItem itemLabel="Híbrido" itemValue="Híbrido" />
+					</p:selectOneMenu>
+					<p:inputNumber placeholder="Preço (€)"
+						value="#{vendaBean.novoCarro.preco}" required="true" />
+					<p:inputNumber placeholder="Stock"
+						value="#{vendaBean.novoCarro.stock}" decimalPlaces="0"
+						required="true" />
+				</p:panelGrid>
+				<br />
+				<p:commandButton value="Adicionar Viatura"
+					action="#{vendaBean.adicionarCarro}"
+					update=":msgs :tabViewPrincipal" icon="pi pi-plus" />
+
+				<p:dataTable value="#{vendaBean.carros}" var="carro"
+					paginator="true" rows="10" style="margin-top:20px;">
+					<p:column headerText="ID" style="width:60px;">
+						<h:outputText value="#{carro.id}" />
+					</p:column>
+					<p:column headerText="Marca">
+						<h:outputText value="#{carro.marca}" />
+					</p:column>
+					<p:column headerText="Modelo">
+						<h:outputText value="#{carro.modelo}" />
+					</p:column>
+					<p:column headerText="Ano">
+						<h:outputText value="#{carro.ano}" />
+					</p:column>
+					<p:column headerText="Combustível">
+						<h:outputText value="#{carro.combustivel}" />
+					</p:column>
+					<p:column headerText="Preço">
+						<h:outputText value="#{carro.preco} €" />
+					</p:column>
+					<p:column headerText="Stock">
+						<h:outputText value="#{carro.stock}" />
+					</p:column>
+				</p:dataTable>
+			</h:form>
+		</p:tab>
+
+		<!-- ABA 4: CLIENTES -->
+		<p:tab title="Clientes" rendered="#{authBean.vendedor}">
+			<h:form id="formClientes">
+				<p:panelGrid columns="4" layout="grid" styleClass="ui-noborder">
+					<p:inputText placeholder="Nome"
+						value="#{vendaBean.novoCliente.nome}" required="true" />
+					<p:inputText placeholder="Email"
+						value="#{vendaBean.novoCliente.email}" required="true" />
+					<p:inputText placeholder="NIF" value="#{vendaBean.novoCliente.nif}"
+						maxlength="9" required="true" />
+					<p:inputText placeholder="Telefone"
+						value="#{vendaBean.novoCliente.telefone}" />
+				</p:panelGrid>
+				<br />
+				<p:commandButton value="Registar Cliente"
+					action="#{vendaBean.adicionarCliente}"
+					update=":msgs :tabViewPrincipal" icon="pi pi-user-plus" />
+
+				<p:dataTable value="#{vendaBean.clientes}" var="cl" paginator="true"
+					rows="10" style="margin-top:20px;">
+					<p:column headerText="ID" style="width:60px;">
+						<h:outputText value="#{cl.id}" />
+					</p:column>
+					<p:column headerText="Nome">
+						<h:outputText value="#{cl.nome}" />
+					</p:column>
+					<p:column headerText="Email">
+						<h:outputText value="#{cl.email}" />
+					</p:column>
+					<p:column headerText="NIF">
+						<h:outputText value="#{cl.nif}" />
+					</p:column>
+					<p:column headerText="Telefone">
+						<h:outputText value="#{cl.telefone}" />
+					</p:column>
+				</p:dataTable>
+			</h:form>
+		</p:tab>
+
+		<!-- ABA 5: RELATÓRIO DE VENDAS + GRÁFICOS -->
+		<p:tab title="Relatório &amp; Gráficos" rendered="#{authBean.vendedor}">
+			<h:form id="formRelatorio">
+				<!-- Gráficos PrimeFaces -->
+				<p:panelGrid columns="2" layout="grid" style="margin-bottom: 20px;">
+					<p:card>
+						<p:barChart model="#{vendaBean.graficoMarcas}" style="width: 100%; height: 300px;" />
+					</p:card>
+					<p:card>
+						<f:facet name="title">Vendas por Vendedor (Qtd.)</f:facet>
+						<p:pieChart model="#{vendaBean.graficoVendedores}" style="width: 100%; height: 260px;" />
+					</p:card>
+				</p:panelGrid>
+				<p:panelGrid columns="7" style="margin-bottom: 15px;">
+					<p:outputLabel value="De:" />
+					<p:datePicker value="#{vendaBean.dataInicio}" pattern="dd/MM/yyyy" showIcon="true" />
+					<p:outputLabel value="Até:" />
+					<p:datePicker value="#{vendaBean.dataFim}" pattern="dd/MM/yyyy" showIcon="true" />
+					<p:outputLabel value="Estado:" />
+					<p:selectOneMenu value="#{vendaBean.filtroEstado}">
+						<f:selectItem itemLabel="Todos" itemValue="TODOS" />
+						<f:selectItem itemLabel="Confirmada" itemValue="CONFIRMADA" />
+						<f:selectItem itemLabel="Entregue" itemValue="ENTREGUE" />
+						<f:selectItem itemLabel="Pendente" itemValue="PENDENTE" />
+						<f:selectItem itemLabel="Cancelada" itemValue="CANCELADA" />
+					</p:selectOneMenu>
+					<p:commandButton value="Filtrar"
+						action="#{vendaBean.filtrarRelatorio}" update="painelRelatorio"
+						icon="pi pi-search" />
+				</p:panelGrid>
+				<h:panelGroup id="painelRelatorio">
+					<p:panel style="margin-bottom: 15px;">
+						<h:outputText
+							value="Total Vendas: #{vendaBean.relatorioVendas.size()}  |  Faturação: #{vendaBean.totalFaturadoRelatorio} €"
+							style="font-size: 1.15em; font-weight: bold; color: #2e7d32;" />
+					</p:panel>
+					<p:commandButton value="Exportar CSV" icon="pi pi-file"
+						styleClass="ui-button-secondary" ajax="false">
+						<p:dataExporter type="csv" target="tabelaRelatorio"
+							fileName="relatorio_vendas" />
+					</p:commandButton>
+					<p:dataTable id="tabelaRelatorio"
+						value="#{vendaBean.relatorioVendas}" var="rel" paginator="true"
+						rows="10" emptyMessage="Sem vendas no período selecionado.">
+						<p:column headerText="ID" style="width:60px;">
+							<h:outputText value="#{rel.id}" />
+						</p:column>
+						<p:column headerText="Data">
+							<h:outputText value="#{rel.dataEncomenda}" />
+						</p:column>
+						<p:column headerText="Cliente">
+							<h:outputText value="#{rel.cliente.nome}" />
+						</p:column>
+						<p:column headerText="Viatura">
+							<h:outputText value="#{rel.carro.marca} #{rel.carro.modelo}" />
+						</p:column>
+						<p:column headerText="Vendedor">
+							<h:outputText
+								value="#{rel.vendedor != null ? rel.vendedor.username : 'Online'}" />
+						</p:column>
+						<p:column headerText="Estado">
+							<h:outputText value="#{rel.estado}" />
+						</p:column>
+						<p:column headerText="Valor">
+							<h:outputText value="#{rel.valorTotal} €" />
+						</p:column>
+					</p:dataTable>
+				</h:panelGroup>
+			</h:form>
+		</p:tab>
+	</p:tabView>
+</h:body>
+</html>

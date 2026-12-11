@@ -1,0 +1,38 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html" 
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core">
+
+<h:head>
+    <title>Login - Concessionário Auto</title>
+</h:head>
+<h:body style="display:flex; justify-content:center; align-items:center; height:100vh; margin:0; background-color:#f4f6f9;">
+    <h:form id="formLogin">
+        <p:card style="width: 380px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+            <f:facet name="title">Acesso ao Concessionário</f:facet>
+            <f:facet name="subtitle">Introduza as suas credenciais</f:facet>
+
+            <p:messages id="msgLogin" showDetail="true" closable="true" />
+
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <div>
+                    <p:outputLabel for="username" value="Utilizador:" style="display:block; margin-bottom:5px; font-weight:bold;"/>
+                    <p:inputText id="username" value="#{authBean.username}" required="true" 
+                                 requiredMessage="Introduza o utilizador." style="width:100%;"/>
+                </div>
+
+                <div>
+                    <p:outputLabel for="password" value="Palavra-passe:" style="display:block; margin-bottom:5px; font-weight:bold;"/>
+                    <p:password id="password" value="#{authBean.password}" required="true" 
+                                requiredMessage="Introduza a palavra-passe." style="width:100%;"/>
+                </div>
+
+                <p:commandButton value="Entrar" action="#{authBean.login}" update="msgLogin"
+                                 icon="pi pi-sign-in" style="width:100%; margin-top:10px;"/>
+            </div>
+        </p:card>
+    </h:form>
+</h:body>
+</html>
+      

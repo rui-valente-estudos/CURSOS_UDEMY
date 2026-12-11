@@ -16,7 +16,7 @@ import javax.jms.MessageListener;
     @ActivationConfigProperty(propertyName = "destinationType", propertyValue = "javax.jms.Queue")
 })
 public class ConsumidorMDB implements MessageListener {
-
+//
     @Override
     public void onMessage(Message message) {
         try {
