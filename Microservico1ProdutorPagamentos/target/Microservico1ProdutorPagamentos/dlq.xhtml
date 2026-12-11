@@ -1,0 +1,50 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+<h:head>
+    <title>Monitorização DLQ - Dead Letter Queue</title>
+</h:head>
+<h:body>
+    <h:form id="formDlq">
+        <p:growl id="msgs" showDetail="true"/>
+
+        <p:panel header="Gestão de Mensagens com Falha (Dead Letter Queue)">
+            <p:button value="Voltar aos Pagamentos" outcome="index.xhtml" icon="pi pi-arrow-left"/>
+            <p:commandButton value="Atualizar Lista" action="#{dlqBean.carregarDlq}" update="tabelaDlq"
+                             icon="pi pi-refresh" style="margin-left: 10px;"/>
+            <br/><br/>
+
+            <p:dataTable id="tabelaDlq" value="#{dlqBean.mensagensFalhadas}" var="d" emptyMessage="Nenhuma mensagem pendente na DLQ.">
+                <p:column headerText="ID" style="width: 50px;"><h:outputText value="#{d.id}"/></p:column>
+                <p:column headerText="Data Falha" style="width: 160px;"><h:outputText value="#{d.dataFalha}"/></p:column>
+                <p:column headerText="Chave"><h:outputText value="#{d.chaveMensagem}"/></p:column>
+                <p:column headerText="Motivo do Erro"><h:outputText value="#{d.motivoErro}" style="color: #d32f2f;"/></p:column>
+                <p:column headerText="Ação" style="width: 190px;">
+                    <p:commandButton value="Corrigir e Reenviar" icon="pi pi-wrench"
+                                     oncomplete="PF('dlgEditar').show()" update=":formDialog">
+                        <f:setPropertyActionListener value="#{d}" target="#{dlqBean.mensagemSelecionada}"/>
+                    </p:commandButton>
+                </p:column>
+            </p:dataTable>
+        </p:panel>
+    </h:form>
+
+    <p:dialog header="Corrigir Payload JSON e Reprocessar" widgetVar="dlgEditar" modal="true" width="600">
+        <h:form id="formDialog">
+            <p:outputPanel rendered="#{not empty dlqBean.mensagemSelecionada}">
+                <p:outputLabel value="Edite o JSON abaixo (ex: altere o valor negativo para positivo):"/><br/><br/>
+                <p:inputTextarea value="#{dlqBean.mensagemSelecionada.payloadJson}" rows="8"
+                                 style="width: 100%; font-family: monospace;"/>
+                <br/><br/>
+                <p:commandButton value="Confirmar e Reprocessar" icon="pi pi-check"
+                                 action="#{dlqBean.reprocessar}"
+                                 oncomplete="PF('dlgEditar').hide()"
+                                 update=":formDlq:tabelaDlq :formDlq:msgs"/>
+            </p:outputPanel>
+        </h:form>
+    </p:dialog>
+</h:body>
+</html>

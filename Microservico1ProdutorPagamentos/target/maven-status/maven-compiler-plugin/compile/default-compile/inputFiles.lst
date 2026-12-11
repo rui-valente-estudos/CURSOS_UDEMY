@@ -1,0 +1,10 @@
+/home/rui/MyJava/programas/eclipse_2025/eclipse/Microservico1ProdutorPagamentos/src/main/java/Microservico1Pagamentos/Microservico1ProdutorPagamentos/JAXRSConfiguration.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/Microservico1ProdutorPagamentos/src/main/java/Microservico1Pagamentos/Microservico1ProdutorPagamentos/resources/JavaEE8Resource.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/Microservico1ProdutorPagamentos/src/main/java/kafka/KafkaProducerService.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/Microservico1ProdutorPagamentos/src/main/java/kafka/OutboxRelayScheduler.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/Microservico1ProdutorPagamentos/src/main/java/model/DlqMensagem.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/Microservico1ProdutorPagamentos/src/main/java/model/OutboxEvent.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/Microservico1ProdutorPagamentos/src/main/java/model/Pagamento.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/Microservico1ProdutorPagamentos/src/main/java/service/PagamentoService.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/Microservico1ProdutorPagamentos/src/main/java/web/DlqBean.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/Microservico1ProdutorPagamentos/src/main/java/web/PagamentoBean.java

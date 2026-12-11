@@ -1,0 +1,64 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core">
+<h:head>
+    <title>Pagamentos Resilientes - Kafka + Outbox</title>
+</h:head>
+<h:body>
+    <h:form id="formPag">
+        <p:growl id="msgs" showDetail="true"/>
+
+        <p:panel header="Novo Pagamento (Valores &gt; 5000€ = Fallback | Valores &lt;= 0€ = DLQ)">
+            <p:panelGrid columns="2">
+                <p:outputLabel value="Cliente:" for="cli"/>
+                <p:inputText id="cli" value="#{pagamentoBean.novoPagamento.cliente}" required="true"/>
+
+                <p:outputLabel value="E-mail (para recibo):" for="email"/>
+                <p:inputText id="email" value="#{pagamentoBean.novoPagamento.emailCliente}" required="true"/>
+
+                <p:outputLabel value="Valor (€):" for="val"/>
+                <p:inputNumber id="val" value="#{pagamentoBean.novoPagamento.valor}" required="true"/>
+            </p:panelGrid>
+            <br/>
+            <p:commandButton value="Processar Pagamento" action="#{pagamentoBean.pagar}"
+                             update="formPag" icon="pi pi-credit-card"/>
+            <p:button value="Monitorizar DLQ (Falhas)" outcome="dlq.xhtml" icon="pi pi-exclamation-triangle"
+                      styleClass="ui-button-danger" style="margin-left: 15px;"/>
+                      
+                      <!-- Acesso direto ao MailHog -->
+            <p:button value="Abrir MailHog (E-mails)" href="http://192.168.0.8:8025/" target="_blank"
+                      icon="pi pi-envelope" styleClass="ui-button-secondary" style="margin-left: 10px;"/>
+
+            <!-- Acesso direto ao Kafka UI -->
+            <p:button value="Abrir Kafka UI" href="http://192.168.0.8:8090/" target="_blank"
+                      icon="pi pi-server" styleClass="ui-button-help" style="margin-left: 10px;"/>
+                      
+        </p:panel>
+
+        <br/>
+
+        <p:panel header="Monitorização em Tempo Real">
+            <p:poll interval="2" listener="#{pagamentoBean.atualizarLista}" update="tabela"/>
+
+            <p:dataTable id="tabela" value="#{pagamentoBean.listaPagamentos}" var="p">
+                <p:column headerText="ID" style="width: 50px;"><h:outputText value="#{p.id}"/></p:column>
+                <p:column headerText="Chave Idempotência"><h:outputText value="#{p.idempotencyKey}"/></p:column>
+                <p:column headerText="Cliente"><h:outputText value="#{p.cliente}"/></p:column>
+                <p:column headerText="E-mail"><h:outputText value="#{p.emailCliente}"/></p:column>
+                <p:column headerText="Valor"><h:outputText value="#{p.valor} €"/></p:column>
+                <p:column headerText="Estado">
+                    <p:tag value="#{p.status}"
+                           severity="#{p.status eq 'APROVADO' ? 'success' : (p.status eq 'FALLBACK_ANALISE' ? 'warning' : (p.status eq 'FALHA_DLQ' ? 'danger' : 'info'))}"/>
+                </p:column>
+                <p:column headerText="Detalhe"><h:outputText value="#{p.detalheProcessamento}"/></p:column>
+                <p:column headerText="Idempotência">
+                    <p:commandButton value="Reenviar" icon="pi pi-replay"
+                                     action="#{pagamentoBean.testarIdempotencia(p)}" update="formPag:msgs"/>
+                </p:column>
+            </p:dataTable>
+        </p:panel>
+    </h:form>
+</h:body>
+</html>

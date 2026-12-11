@@ -1,0 +1,10 @@
+Microservico1Pagamentos/Microservico1ProdutorPagamentos/resources/JavaEE8Resource.class
+kafka/KafkaProducerService.class
+model/OutboxEvent.class
+model/Pagamento.class
+service/PagamentoService.class
+Microservico1Pagamentos/Microservico1ProdutorPagamentos/JAXRSConfiguration.class
+web/DlqBean.class
+web/PagamentoBean.class
+kafka/OutboxRelayScheduler.class
+model/DlqMensagem.class

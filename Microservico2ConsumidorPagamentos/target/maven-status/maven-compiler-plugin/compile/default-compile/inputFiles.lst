@@ -1,0 +1,8 @@
+/home/rui/MyJava/programas/eclipse_2025/eclipse/Microservico2ConsumidorPagamentos/src/main/java/Microservico2Pagamentos/Microservico2ConsumidorPagamentos/JAXRSConfiguration.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/Microservico2ConsumidorPagamentos/src/main/java/Microservico2Pagamentos/Microservico2ConsumidorPagamentos/resources/JavaEE8Resource.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/Microservico2ConsumidorPagamentos/src/main/java/gateway/GatewayBancarioClient.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/Microservico2ConsumidorPagamentos/src/main/java/kafka/KafkaConsumerWorker.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/Microservico2ConsumidorPagamentos/src/main/java/model/DlqMensagem.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/Microservico2ConsumidorPagamentos/src/main/java/model/EventoProcessado.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/Microservico2ConsumidorPagamentos/src/main/java/service/EmailNotificacaoService.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/Microservico2ConsumidorPagamentos/src/main/java/service/MotorPagamentoService.java
