@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<ui:composition template="/WEB-INF/template.xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html">
+      
+    <ui:define name="conteudo">
+        <p:panel header="Detalhe da Encomenda: #{encomendaDetalheBean.encomenda.codigoEncomenda}">
+            <p:panelGrid columns="2" layout="grid" styleClass="ui-noborder">
+                <h:outputText value="Cliente:" style="font-weight:bold"/>
+                <h:outputText value="#{encomendaDetalheBean.encomenda.cliente.nome} (#{encomendaDetalheBean.encomenda.cliente.email})"/>
+
+                <h:outputText value="Estado Atual:" style="font-weight:bold"/>
+                <p:tag value="#{encomendaDetalheBean.encomenda.estado}"/>
+
+                <h:outputText value="Morada de Entrega:" style="font-weight:bold"/>
+                <h:outputText value="#{encomendaDetalheBean.encomenda.moradaEntrega}"/>
+
+                <h:outputText value="Fatura Emitida:" style="font-weight:bold"/>
+                <h:outputText value="#{encomendaDetalheBean.encomenda.fatura != null ? encomendaDetalheBean.encomenda.fatura.numeroFatura : 'Em processamento'}"/>
+
+                <h:outputText value="Código de Rastreio:" style="font-weight:bold"/>
+                <h:outputText value="#{encomendaDetalheBean.encomenda.envio != null ? encomendaDetalheBean.encomenda.envio.codigoRastreio : 'Ainda não expedida'}"/>
+            </p:panelGrid>
+
+            <p:separator/>
+
+            <p:dataTable var="item" value="#{encomendaDetalheBean.encomenda.itens}">
+                <p:column headerText="SKU"><h:outputText value="#{item.produto.sku}"/></p:column>
+                <p:column headerText="Produto"><h:outputText value="#{item.produto.nome}"/></p:column>
+                <p:column headerText="Qtd"><h:outputText value="#{item.quantidade}"/></p:column>
+                <p:column headerText="Preço Unit. (€)"><h:outputText value="#{item.precoUnitario}"/></p:column>
+                <p:column headerText="Subtotal (€)"><h:outputText value="#{item.subtotal}"/></p:column>
+            </p:dataTable>
+
+            <div style="text-align: right; margin-top: 15px; font-size: 1.2em;">
+                <strong>Total: #{encomendaDetalheBean.encomenda.valorTotal} €</strong>
+            </div>
+
+            <p:button value="Voltar à Lista" icon="pi pi-arrow-left" outcome="pretty:vendas-encomendas" style="margin-top: 15px;"/>
+        </p:panel>
+    </ui:define>
+</ui:composition>

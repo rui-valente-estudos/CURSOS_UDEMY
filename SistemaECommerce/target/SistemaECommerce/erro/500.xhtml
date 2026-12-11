@@ -1,0 +1,30 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<ui:composition template="/WEB-INF/template.xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html">
+      
+    <ui:define name="conteudo">
+        <div style="display: flex; justify-content: center; margin-top: 40px;">
+            <p:panel header="500 - Erro Interno do Servidor" style="width: 580px; text-align: center;">
+                <i class="pi pi-times-circle" style="font-size: 4rem; color: #d9534f; margin-bottom: 15px;"></i>
+                <h3>Ocorreu uma falha inesperada ao processar o seu pedido.</h3>
+                <p style="color: #666; margin-bottom: 15px;">Se o problema persistir, contacte o suporte indicando o código abaixo:</p>
+
+                <p:tag value="Código do Incidente: #{flash.codigoIncidente != null ? flash.codigoIncidente : 'N/A'}"
+                       severity="danger" style="font-size: 1.1em; padding: 8px 15px; margin-bottom: 20px;"/>
+
+                <h:panelGroup rendered="#{request.isUserInRole('ADMIN') and flash.mensagemErro != null}">
+                    <p:fieldset legend="Diagnóstico Técnico (ADMIN)" style="text-align: left; margin-bottom: 20px;">
+                        <code style="color: #b94a48; word-break: break-all;">#{flash.mensagemErro}</code>
+                    </p:fieldset>
+                </h:panelGroup>
+
+                <div>
+                    <p:button value="Voltar às Encomendas" icon="pi pi-home" outcome="pretty:vendas-encomendas" styleClass="ui-button-primary"/>
+                </div>
+            </p:panel>
+        </div>
+    </ui:define>
+</ui:composition>

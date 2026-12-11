@@ -1,0 +1,18 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<ui:composition template="/WEB-INF/template.xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+      
+    <ui:define name="conteudo">
+        <div style="display: flex; justify-content: center; margin-top: 40px;">
+            <p:panel header="404 - Página Não Encontrada" style="width: 500px; text-align: center;">
+                <i class="pi pi-exclamation-triangle" style="font-size: 4rem; color: #f0ad4e; margin-bottom: 15px;"></i>
+                <h3>O endereço procurado não existe ou foi movido.</h3>
+                <p style="color: #666; margin-bottom: 20px;">Utilize o menu superior para navegar na aplicação.</p>
+                <p:button value="Ir para o Início" icon="pi pi-home" outcome="pretty:vendas-encomendas" styleClass="ui-button-primary"/>
+            </p:panel>
+        </div>
+    </ui:define>
+</ui:composition>

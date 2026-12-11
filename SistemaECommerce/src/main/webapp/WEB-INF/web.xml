@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://jcp.org"
+         xmlns:xsi="http://w3.org"
+         xsi:schemaLocation="http://jcp.org http://jcp.org/web-app_4_0.xsd"
+         version="4.0">
+
+    <display-name>SistemaECommerce</display-name>
+
+    <!-- ==================================================================== -->
+    <!-- TEMA E CONFIGURAÇÕES DO PRIMEFACES 10                                -->
+    <!-- ==================================================================== -->
+    <context-param>
+        <param-name>primefaces.THEME</param-name>
+        <!-- Opções nativas do PrimeFaces 10: saga (claro), vela (azul escuro), arya (escuro) -->
+        <!-- • nova-light / nova-dark / nova-colored — Temas clássicos do PrimeFaces 8/10.
+			 • luna-blue / luna-amber / luna-green / luna-pink — Variantes escuras Luna. -->
+        <param-value>nova-light</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>primefaces.FONT_AWESOME</param-name>
+        <param-value>true</param-value>
+    </context-param>
+
+    <!-- Ignora comentários XML nas páginas XHTML (evita erros no p:menubar) -->
+    <context-param>
+        <param-name>javax.faces.FACELETS_SKIP_COMMENTS</param-name>
+        <param-value>true</param-value>
+    </context-param>
+
+    <!-- ==================================================================== -->
+    <!-- PÁGINA INICIAL E JSF SERVLET                                         -->
+    <!-- ==================================================================== -->
+    <welcome-file-list>
+        <welcome-file>login.xhtml</welcome-file>
+    </welcome-file-list>
+
+    <servlet>
+        <servlet-name>Faces Servlet</servlet-name>
+        <servlet-class>javax.faces.webapp.FacesServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>Faces Servlet</servlet-name>
+        <url-pattern>*.xhtml</url-pattern>
+    </servlet-mapping>
+
+    <!-- ==================================================================== -->
+    <!-- FILTRO DE SEGURANÇA E ROTAS (PRETTYFACES)                            -->
+    <!-- ==================================================================== -->
+    <filter-mapping>
+        <filter-name>SegurancaRotaFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+        <dispatcher>REQUEST</dispatcher>
+        <dispatcher>FORWARD</dispatcher>
+    </filter-mapping>
+
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+
+</web-app>

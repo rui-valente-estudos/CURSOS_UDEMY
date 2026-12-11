@@ -1,0 +1,116 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<ui:composition template="/layout/template.xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+
+    <ui:define name="content">
+        <h:form id="formUtilizadores">
+            <p:toolbar style="margin-bottom: 15px;">
+                <f:facet name="left">
+                    <p:commandButton value="Novo Médico" icon="pi pi-user-plus" 
+                                     actionListener="#{utilizadorBean.prepararNovoMedico}"
+                                     update=":formMedico:painelMedico" oncomplete="PF('dlgMedico').show();" 
+                                     style="margin-right: 10px;" />
+
+                    <p:commandButton value="Novo Enfermeiro" icon="pi pi-user-plus" 
+                                     actionListener="#{utilizadorBean.prepararNovoEnfermeiro}"
+                                     update=":formEnfermeiro:painelEnfermeiro" oncomplete="PF('dlgEnfermeiro').show();" 
+                                     styleClass="ui-button-secondary" />
+                </f:facet>
+            </p:toolbar>
+
+            <p:dataTable id="tabelaUtilizadores" var="u" value="#{utilizadorBean.utilizadores}"
+                         paginator="true" rows="10" emptyMessage="Nenhum utilizador encontrado.">
+
+                <f:facet name="header">
+                    Gestão de Contas e Corpo Clínico
+                </f:facet>
+
+                <p:column headerText="ID" style="width: 60px; text-align: center;">
+                    <h:outputText value="#{u.id}" />
+                </p:column>
+
+                <p:column headerText="Utilizador (Login)" sortBy="#{u.username}">
+                    <h:outputText value="#{u.username}" style="font-weight: bold;" />
+                </p:column>
+
+                <p:column headerText="Perfil Clínico" sortBy="#{u.perfil}" style="text-align: center;">
+                    <p:outputLabel value="#{u.perfil}" severity="#{u.perfil == 'MEDICO' ? 'info' : 'warning'}" />
+                </p:column>
+
+                <p:column headerText="Estado" style="width: 120px; text-align: center;">
+                    <p:outputLabel value="#{u.ativo ? 'ATIVO' : 'INATIVO'}" severity="#{u.ativo ? 'success' : 'danger'}" />
+                </p:column>
+
+                <p:column headerText="Controlo de Acesso" style="width: 160px; text-align: center;">
+                    <p:commandButton value="#{u.ativo ? 'Desativar' : 'Ativar'}" 
+                                     icon="#{u.ativo ? 'pi pi-ban' : 'pi pi-check'}"
+                                     action="#{utilizadorBean.alternarEstado(u)}"
+                                     update="tabelaUtilizadores :messages"
+                                     styleClass="#{u.ativo ? 'ui-button-danger' : 'ui-button-success'}" />
+                </p:column>
+            </p:dataTable>
+        </h:form>
+
+        <!-- Modal: Registar Novo Médico -->
+        <p:dialog header="Registar Novo Médico" widgetVar="dlgMedico" modal="true" resizable="false" width="460">
+            <h:form id="formMedico">
+                <h:panelGrid id="painelMedico" columns="2" cellpadding="6" style="width: 100%;">
+                    <p:outputLabel value="Nome Completo:" for="medNome" />
+                    <p:inputText id="medNome" value="#{utilizadorBean.novoMedico.nome}" required="true" style="width: 100%;" />
+
+                    <p:outputLabel value="Cédula Ordem Médicos:" for="medCedula" />
+                    <p:inputText id="medCedula" value="#{utilizadorBean.novoMedico.cedulaProfissional}" required="true" placeholder="Ex: OM-12345" style="width: 100%;" />
+
+                    <p:outputLabel value="Especialidade:" for="medEsp" />
+                    <p:inputText id="medEsp" value="#{utilizadorBean.novoMedico.especialidade}" required="true" style="width: 100%;" />
+
+                    <p:outputLabel value="Email Institucional:" for="medEmail" />
+                    <p:inputText id="medEmail" value="#{utilizadorBean.novoMedico.email}" required="true" style="width: 100%;" />
+
+                    <p:outputLabel value="Utilizador (Login):" for="medUser" />
+                    <p:inputText id="medUser" value="#{utilizadorBean.usernameMedico}" required="true" style="width: 100%;" />
+
+                    <p:outputLabel value="Palavra-passe:" for="medPass" />
+                    <p:password id="medPass" value="#{utilizadorBean.passwordMedico}" required="true" style="width: 100%;" />
+                </h:panelGrid>
+
+                <div style="text-align: right; margin-top: 15px;">
+                    <p:commandButton value="Registar Médico" icon="pi pi-save" action="#{utilizadorBean.salvarMedico}"
+                                     update=":formUtilizadores:tabelaUtilizadores :messages"
+                                     oncomplete="if (!args.validationFailed) PF('dlgMedico').hide();" />
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <!-- Modal: Registar Novo Enfermeiro -->
+        <p:dialog header="Registar Novo Enfermeiro" widgetVar="dlgEnfermeiro" modal="true" resizable="false" width="460">
+            <h:form id="formEnfermeiro">
+                <h:panelGrid id="painelEnfermeiro" columns="2" cellpadding="6" style="width: 100%;">
+                    <p:outputLabel value="Nome Completo:" for="enfNome" />
+                    <p:inputText id="enfNome" value="#{utilizadorBean.novoEnfermeiro.nome}" required="true" style="width: 100%;" />
+
+                    <p:outputLabel value="Cédula Ordem Enferm.:" for="enfCedula" />
+                    <p:inputText id="enfCedula" value="#{utilizadorBean.novoEnfermeiro.cedulaOrdem}" required="true" placeholder="Ex: OE-54321" style="width: 100%;" />
+
+                    <p:outputLabel value="Setor / Ala:" for="enfSetor" />
+                    <p:inputText id="enfSetor" value="#{utilizadorBean.novoEnfermeiro.setor}" required="true" style="width: 100%;" />
+
+                    <p:outputLabel value="Utilizador (Login):" for="enfUser" />
+                    <p:inputText id="enfUser" value="#{utilizadorBean.usernameEnfermeiro}" required="true" style="width: 100%;" />
+
+                    <p:outputLabel value="Palavra-passe:" for="enfPass" />
+                    <p:password id="enfPass" value="#{utilizadorBean.passwordEnfermeiro}" required="true" style="width: 100%;" />
+                </h:panelGrid>
+
+                <div style="text-align: right; margin-top: 15px;">
+                    <p:commandButton value="Registar Enfermeiro" icon="pi pi-save" action="#{utilizadorBean.salvarEnfermeiro}"
+                                     update=":formUtilizadores:tabelaUtilizadores :messages"
+                                     oncomplete="if (!args.validationFailed) PF('dlgEnfermeiro').hide();" />
+                </div>
+            </h:form>
+        </p:dialog>
+    </ui:define>
+</ui:composition>

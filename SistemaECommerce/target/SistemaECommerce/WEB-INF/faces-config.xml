@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<faces-config xmlns="http://jcp.org"
+              xmlns:xsi="http://w3.org"
+              xsi:schemaLocation="http://jcp.org http://jcp.org/web-facesconfig_2_3.xsd"
+              version="2.3">
+
+    <application>
+        <locale-config>
+            <default-locale>pt_PT</default-locale>
+        </locale-config>
+    </application>
+
+    <factory>
+        <exception-handler-factory>
+            pt.ecommerce.exception.GlobalExceptionHandlerFactory
+        </exception-handler-factory>
+    </factory>
+
+</faces-config>

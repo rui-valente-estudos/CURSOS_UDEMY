@@ -1,0 +1,37 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<ui:composition template="/WEB-INF/template.xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+      
+    <ui:define name="conteudo">
+        <h:form id="formEntregas">
+            <p:panel header="Registo de Entregas ao Destinatário">
+                <p:panelGrid columns="2" layout="grid" styleClass="ui-noborder" style="max-width: 600px;">
+                    <p:outputLabel for="codRastreio" value="Código de Rastreio:"/>
+                    <p:inputText id="codRastreio" value="#{logisticaBean.codigoRastreioEntrega}" required="true" placeholder="Ex: TRACK99887766PT"/>
+
+                    <p:outputLabel for="recebido" value="Recebido Por:"/>
+                    <p:inputText id="recebido" value="#{logisticaBean.recebidoPor}" required="true"/>
+
+                    <p:outputLabel for="obs" value="Observações:"/>
+                    <p:inputTextarea id="obs" value="#{logisticaBean.observacoesEntrega}" rows="2"/>
+                </p:panelGrid>
+
+                <p:commandButton value="Confirmar Entrega" icon="pi pi-check-circle" styleClass="ui-button-success" style="margin-top: 10px;"
+                                 actionListener="#{logisticaBean.registarEntrega}" update="@form :mensagensGlobais"/>
+
+                <p:separator/>
+
+                <p:dataTable var="ent" value="#{logisticaBean.listaEntregas}" paginator="true" rows="10">
+                    <p:column headerText="Encomenda"><h:outputText value="#{ent.envio.encomenda.codigoEncomenda}"/></p:column>
+                    <p:column headerText="Rastreio"><h:outputText value="#{ent.envio.codigoRastreio}"/></p:column>
+                    <p:column headerText="Recebido Por"><h:outputText value="#{ent.recebidoPor}"/></p:column>
+                    <p:column headerText="Data Entrega"><h:outputText value="#{ent.dataEntrega}"/></p:column>
+                    <p:column headerText="Estado"><p:tag value="#{ent.estadoEntrega}" severity="success"/></p:column>
+                </p:dataTable>
+            </p:panel>
+        </h:form>
+    </ui:define>
+</ui:composition>

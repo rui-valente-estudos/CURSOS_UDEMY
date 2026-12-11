@@ -1,0 +1,50 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+
+<h:head> 
+ <title>Login PROTEGIDO - Sistema Hospitalar</title>
+    <style>
+        body {
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .login-card {
+            width: 380px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+    </style>
+</h:head>
+<h:body>
+    <h:form id="loginForm">
+        <p:growl id="msgLogin" showDetail="true" />
+
+        <p:panel header="Acesso Clínico Hospitalar" styleClass="login-card">
+            <div class="ui-fluid">
+                <div style="margin-bottom: 15px;">
+                    <p:outputLabel for="username" value="Utilizador:" />
+                    <p:inputText id="username" value="#{loginBean.username}" required="true" 
+                                 requiredMessage="Introduza o nome de utilizador." placeholder="Ex: dr.silva" />
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <p:outputLabel for="password" value="Palavra-passe:" />
+                    <p:password id="password" value="#{loginBean.password}" required="true" 
+                                requiredMessage="Introduza a palavra-passe." placeholder="••••••" />
+                </div>
+
+                <p:commandButton value="Entrar" action="#{loginBean.autenticar}" 
+                                 icon="pi pi-sign-in" update="msgLogin" />
+            </div>
+        </p:panel>
+    </h:form>
+</h:body>
+</html>

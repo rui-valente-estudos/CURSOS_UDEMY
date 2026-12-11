@@ -1,0 +1,55 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<html xmlns="http://w3.org"
+      xmlns:h="http://jcp.org"
+      xmlns:f="http://jcp.org"
+      xmlns:p="http://primefaces.org"
+      xmlns:ui="http://jcp.org">
+<h:head>
+    <title>Gestão E-Commerce JEE 8</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+</h:head>
+<h:body style="margin: 0; padding: 10px; background-color: #f8f9fa;">
+    <h:form id="menuForm">
+        <p:growl id="messages" showDetail="true" life="5000"/>
+
+        <p:menubar>
+            <p:submenu label="Administração" icon="pi pi-cog" rendered="#{request.isUserInRole('ADMIN')}">
+                <p:menuitem value="Utilizadores" outcome="pretty:admin-utilizadores" icon="pi pi-users"/>
+                <p:menuitem value="Funcionários" outcome="pretty:admin-funcionarios" icon="pi pi-id-card"/>
+            </p:submenu>
+
+            <p:submenu label="Catálogo &amp; Armazém" icon="pi pi-box"
+                       rendered="#{request.isUserInRole('ADMIN') or request.isUserInRole('FUNCIONARIO')}">
+                <p:menuitem value="Produtos" outcome="pretty:catalogo-produtos" icon="pi pi-tags"/>
+                <p:menuitem value="Gestão de Stocks" outcome="pretty:catalogo-stocks" icon="pi pi-chart-bar"/>
+            </p:submenu>
+
+            <p:submenu label="Vendas &amp; Logística" icon="pi pi-shopping-cart">
+                <p:menuitem value="Encomendas / Pedidos" outcome="pretty:vendas-encomendas" icon="pi pi-list"/>
+                <p:menuitem value="Registo de Envios" outcome="pretty:logistica-envios" icon="pi pi-send"
+                            rendered="#{request.isUserInRole('ADMIN') or request.isUserInRole('FUNCIONARIO')}"/>
+                <p:menuitem value="Registo de Entregas" outcome="pretty:logistica-entregas" icon="pi pi-check-circle"
+                            rendered="#{request.isUserInRole('ADMIN') or request.isUserInRole('FUNCIONARIO')}"/>
+            </p:submenu>
+
+            <p:submenu label="Relatórios" icon="pi pi-file-pdf"
+                       rendered="#{request.isUserInRole('ADMIN') or request.isUserInRole('FUNCIONARIO')}">
+                <p:menuitem value="Relatório de Encomendas" outcome="pretty:relatorio-encomendas"/>
+                <p:menuitem value="Relatório de Entregas" outcome="pretty:relatorio-entregas"/>
+                <p:menuitem value="Relatório de Stock Existente" outcome="pretty:relatorio-stock"/>
+                <p:menuitem value="Relatório de Faturação" outcome="pretty:relatorio-faturacao"/>
+            </p:submenu>
+
+            <f:facet name="options">
+                <h:outputText value="Utilizador: #{sessaoBean.utilizadorLogado} " style="margin-right: 12px; font-weight: bold;"/>
+                <p:commandButton value="Sair" icon="pi pi-sign-out" action="#{sessaoBean.logout}"
+                                 process="@this" styleClass="ui-button-secondary"/>
+            </f:facet>
+        </p:menubar>
+    </h:form>
+
+    <div class="content" style="margin-top: 20px;">
+        <ui:insert name="conteudo"/>
+    </div>
+</h:body>
+</html>

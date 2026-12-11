@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jboss-web xmlns="http://jboss.com"
+           xmlns:xsi="http://w3.org"
+           xsi:schemaLocation="http://jboss.com http://jboss.org"
+           version="14.0">
+
+    <context-root>/SistemaECommerce</context-root>
+    <security-domain>EcommerceSecurity</security-domain>
+
+</jboss-web>

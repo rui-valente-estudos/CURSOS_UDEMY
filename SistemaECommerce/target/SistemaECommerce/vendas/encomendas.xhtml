@@ -1,0 +1,68 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<ui:composition template="/WEB-INF/template.xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html">
+                
+    <ui:define name="conteudo">
+        <h:form id="formEncomendas">
+            <p:panel header="Registar Novo Pedido / Encomenda" style="margin-bottom: 20px;">
+                <p:panelGrid columns="4" layout="grid" styleClass="ui-noborder">
+                    <p:outputLabel for="cli" value="Cliente:"/>
+                    <p:selectOneMenu id="cli" value="#{encomendaBean.novaEncomenda.cliente}" converter="omnifaces.SelectItemsConverter" required="true">
+                        <f:selectItems value="#{encomendaBean.clientes}" var="c" itemLabel="#{c.nome}" itemValue="#{c}"/>
+                    </p:selectOneMenu>
+
+                    <p:outputLabel for="morada" value="Morada Entrega:"/>
+                    <p:inputText id="morada" value="#{encomendaBean.novaEncomenda.moradaEntrega}" required="true"/>
+                </p:panelGrid>
+
+                <p:separator/>
+
+                <p:panelGrid columns="5" layout="grid" styleClass="ui-noborder">
+                    <p:outputLabel value="Produto:"/>
+                    <p:selectOneMenu value="#{encomendaBean.produtoEscolhido}" converter="omnifaces.SelectItemsConverter">
+                        <f:selectItems value="#{encomendaBean.produtosDisponiveis}" var="p" itemLabel="#{p.nome} (#{p.preco}€)" itemValue="#{p}"/>
+                    </p:selectOneMenu>
+
+                    <p:outputLabel value="Quantidade:"/>
+                    <p:spinner value="#{encomendaBean.quantidadeEscolhida}" min="1"/>
+
+                    <p:commandButton value="Adicionar Item" icon="pi pi-plus" actionListener="#{encomendaBean.adicionarItem}"
+                                     process="@this, @parent" update="dtItens"/>
+                </p:panelGrid>
+
+                <p:dataTable id="dtItens" var="item" value="#{encomendaBean.novaEncomenda.itens}" emptyMessage="Nenhum item adicionado." style="margin-top: 10px;">
+                    <p:column headerText="Produto"><h:outputText value="#{item.produto.nome}"/></p:column>
+                    <p:column headerText="Qtd"><h:outputText value="#{item.quantidade}"/></p:column>
+                    <p:column headerText="Preço Unit. (€)"><h:outputText value="#{item.precoUnitario}"/></p:column>
+                </p:dataTable>
+
+                <p:commandButton value="Finalizar e Processar Encomenda" icon="pi pi-check" styleClass="ui-button-success" style="margin-top: 15px;"
+                                 actionListener="#{encomendaBean.finalizarPedido}" update="@form :mensagensGlobais"/>
+            </p:panel>
+
+            <p:panel header="Histórico de Encomendas">
+                <p:dataTable var="enc" value="#{encomendaBean.encomendas}" paginator="true" rows="10">
+                    <p:column headerText="Código (Ver Detalhe)" sortBy="#{enc.codigoEncomenda}" filterBy="#{enc.codigoEncomenda}">
+						<p:link href="#{request.contextPath}/vendas/encomendas/detalhe?codigo=#{enc.codigoEncomenda}"
+        					value="#{enc.codigoEncomenda}" style="font-weight:bold" />
+                    </p:column>
+                    <p:column headerText="Cliente" sortBy="#{enc.cliente.nome}" filterBy="#{enc.cliente.nome}">
+                        <h:outputText value="#{enc.cliente.nome}"/>
+                    </p:column>
+                    <p:column headerText="Data">
+                        <h:outputText value="#{enc.dataEncomenda}"/>
+                    </p:column>
+                    <p:column headerText="Estado">
+                        <p:tag value="#{enc.estado}"/>
+                    </p:column>
+                    <p:column headerText="Total (€)">
+                        <h:outputText value="#{enc.valorTotal}"/>
+                    </p:column>
+                </p:dataTable>
+            </p:panel>
+        </h:form>
+    </ui:define>
+</ui:composition>

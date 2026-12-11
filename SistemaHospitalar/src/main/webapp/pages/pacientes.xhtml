@@ -1,0 +1,97 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<ui:composition template="/layout/template.xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+
+
+    <ui:define name="content">
+        <h:form id="formPacientes">
+            <p:toolbar style="margin-bottom: 15px;">
+                <f:facet name="left">
+                    <p:commandButton value="Novo Paciente" icon="pi pi-plus" actionListener="#{pacienteBean.novoPaciente}"
+                                     update=":dialogForm:painelPaciente" oncomplete="PF('dlgPaciente').show();" />
+                </f:facet>
+            </p:toolbar>
+
+            <p:dataTable id="tabelaPacientes" var="pac" value="#{pacienteBean.pacientes}" 
+                         paginator="true" rows="10" emptyMessage="Nenhum paciente registado."
+                         widgetVar="dtPacientes" filteredValue="#{pacienteBean.pacientes}">
+
+                <f:facet name="header">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>Lista de Pacientes</span>
+                        <p:inputText id="globalFilter" onkeyup="PF('dtPacientes').filter()" placeholder="Pesquisar utente..." style="width: 250px;" />
+                    </div>
+                </f:facet>
+
+                <p:column headerText="N.º Utente" sortBy="#{pac.numeroUtente}" filterBy="#{pac.numeroUtente}" filterMatchMode="contains">
+                    <h:outputText value="#{pac.numeroUtente}" />
+                </p:column>
+
+                <p:column headerText="Nome" sortBy="#{pac.nome}" filterBy="#{pac.nome}" filterMatchMode="contains">
+                    <h:outputText value="#{pac.nome}" />
+                </p:column>
+
+                <p:column headerText="Data Nasc." sortBy="#{pac.dataNascimento}">
+                    <h:outputText value="#{pac.dataNascimento}">
+                        <f:convertDateTime pattern="dd/MM/yyyy" />
+                    </h:outputText>
+                </p:column>
+
+                <p:column headerText="Telefone">
+                    <h:outputText value="#{pac.telefone}" />
+                </p:column>
+
+                <p:column headerText="Alergias">
+                    <h:outputText value="#{pac.alergias}" style="color: #c0392b; font-weight: bold;" />
+                </p:column>
+
+                <p:column headerText="Ações" style="width: 140px; text-align: center;">
+                    <p:commandButton icon="pi pi-pencil" title="Editar Ficha" update=":dialogForm:painelPaciente"
+                                     oncomplete="PF('dlgPaciente').show();" style="margin-right: 5px;">
+                        <f:setPropertyActionListener value="#{pac}" target="#{pacienteBean.pacienteSelecionado}" />
+                    </p:commandButton>
+
+                    <!-- Botão de Exportação PDF (ajax="false" é obrigatório para download de ficheiros) -->
+                    <p:commandButton icon="pi pi-file-pdf" title="Exportar Ficha PDF" ajax="false"
+                                     action="#{relatorioBean.gerarPdfFichaPaciente(pac.id)}" styleClass="ui-button-danger" />
+                </p:column>
+            </p:dataTable>
+        </h:form>
+
+        <!-- Modal de Cadastro / Edição -->
+        <p:dialog header="Ficha Clínica do Paciente" widgetVar="dlgPaciente" modal="true" resizable="false" width="500">
+            <h:form id="dialogForm">
+                <h:panelGrid id="painelPaciente" columns="2" cellpadding="6" style="width: 100%;">
+                    <p:outputLabel value="Nome Completo:" for="nome" />
+                    <p:inputText id="nome" value="#{pacienteBean.pacienteSelecionado.nome}" required="true" style="width: 100%;" />
+
+                    <p:outputLabel value="N.º Utente:" for="utente" />
+                    <p:inputText id="utente" value="#{pacienteBean.pacienteSelecionado.numeroUtente}" required="true" style="width: 100%;" />
+
+                    <p:outputLabel value="Data Nascimento:" for="nasc" />
+                    <p:calendar id="nasc" value="#{pacienteBean.pacienteSelecionado.dataNascimento}" pattern="dd/MM/yyyy" navigator="true" required="true" />
+
+                    <p:outputLabel value="Telefone:" for="tel" />
+                    <p:inputText id="tel" value="#{pacienteBean.pacienteSelecionado.telefone}" style="width: 100%;" />
+
+                    <p:outputLabel value="Email:" for="email" />
+                    <p:inputText id="email" value="#{pacienteBean.pacienteSelecionado.email}" style="width: 100%;" />
+
+                    <p:outputLabel value="Alergias:" for="alergias" />
+                    <p:inputTextarea id="alergias" value="#{pacienteBean.pacienteSelecionado.alergias}" rows="2" style="width: 100%;" />
+
+                    <p:outputLabel value="Histórico Clínico:" for="hist" />
+                    <p:inputTextarea id="hist" value="#{pacienteBean.pacienteSelecionado.historicoClinico}" rows="3" style="width: 100%;" />
+                </h:panelGrid>
+
+                <div style="text-align: right; margin-top: 15px;">
+                    <p:commandButton value="Guardar Ficha" icon="pi pi-check" action="#{pacienteBean.salvar}"
+                                     update=":formPacientes:tabelaPacientes :messages" oncomplete="if (!args.validationFailed) PF('dlgPaciente').hide();" />
+                </div>
+            </h:form>
+        </p:dialog>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,33 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+<h:head>
+    <title>Sistema Hospitalar</title>
+      <h:outputScript library="js" name="locale-pt.js" />    
+</h:head>
+<h:body>
+    <h:form id="menuForm">
+        <p:menubar rendered="#{loginBean.logado}">
+            <p:menuitem value="Painel Principal" outcome="pretty:dashboard" icon="pi pi-home"/>
+            <p:menuitem value="Agenda de Consultas" outcome="pretty:agenda" icon="pi pi-calendar"/>
+            <p:menuitem value="Fichas de Pacientes" outcome="pretty:pacientes" icon="pi pi-users"/>
+            <p:menuitem value="Fichas de Utilizadores" outcome="pretty:utilizadores" rendered="#{loginBean.medico}" icon="pi pi-shield" />
+
+            <p:menuitem value="Prescrições Médicas" outcome="pretty:dashboard" rendered="#{loginBean.medico}" icon="pi pi-file-edit" />
+            
+            <p:menuitem value="Triagem" outcome="pretty:dashboard" rendered="#{loginBean.enfermeiro}" icon="pi pi-heart"/>
+
+            <p:menuitem value="Sair (#{loginBean.utilizadorLogado.username})" action="#{loginBean.logout}" icon="pi pi-sign-out" style="margin-left:auto"/>
+        </p:menubar>
+    </h:form>
+
+    <p:growl id="messages" showDetail="true" />
+
+    <div style="padding: 20px;">
+        <ui:insert name="content"/>
+    </div>
+</h:body>
+</html>

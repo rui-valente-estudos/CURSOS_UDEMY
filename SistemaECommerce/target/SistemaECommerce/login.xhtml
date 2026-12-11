@@ -1,0 +1,59 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html" 
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core">
+
+<h:head>
+    <title>Entrar - Sistema E-Commerce</title>
+    <style>
+        body {
+            background-color: #f0f2f5;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-box {
+            width: 380px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .campo {
+            margin-bottom: 15px;
+        }
+        .campo label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <p:panel header="E-Commerce - Iniciar Sessão" styleClass="login-box">
+        <h:form id="loginForm">
+            <p:messages id="msgs" showDetail="true" closable="true" />
+
+            <div class="campo">
+                <p:outputLabel for="email" value="E-mail:" />
+                <p:inputText id="email" value="#{loginBean.email}" required="true"
+                             requiredMessage="Introduza o e-mail."
+                             placeholder="admin@loja.pt" style="width: 100%;" />
+            </div>
+
+            <div class="campo">
+                <p:outputLabel for="password" value="Palavra-passe:" />
+                <p:password id="password" value="#{loginBean.password}" required="true"
+                            requiredMessage="Introduza a palavra-passe."
+                            feedback="false" placeholder="123456" style="width: 100%;" />
+            </div>
+
+            <p:commandButton value="Entrar" action="#{loginBean.entrar}"
+                             ajax="false" icon="pi pi-sign-in"
+                             style="width: 100%; margin-top: 10px;" />
+        </h:form>
+    </p:panel>
+</h:body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<html xmlns="http://w3.org"
+      xmlns:h="http://jcp.org"
+      xmlns:p="http://primefaces.org">
+<h:head>
+    <title>Login - E-Commerce JEE 8</title>
+    <style>
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f4f6f9; font-family: sans-serif; margin: 0; }
+        .login-box { width: 380px; }
+    </style>
+</h:head>
+<h:body>
+    <div class="login-box">
+        <p:panel header="Acesso ao Sistema E-Commerce">
+            <h:panelGroup rendered="#{param.erro != null}">
+                <p:staticMessage severity="error" summary="Erro" detail="E-mail ou palavra-passe inválidos." style="width: 100%; margin-bottom: 15px;"/>
+            </h:panelGroup>
+
+            <h:panelGroup rendered="#{param.expirado != null}">
+                <p:staticMessage severity="warn" summary="Sessão Expirada" detail="Por favor, inicie sessão novamente." style="width: 100%; margin-bottom: 15px;"/>
+            </h:panelGroup>
+
+            <form method="post" action="#{request.contextPath}/j_security_check">
+                <div style="margin-bottom: 15px;">
+                    <label for="j_username" style="display:block; margin-bottom: 5px; font-weight: bold;">E-mail:</label>
+                    <input type="text" id="j_username" name="j_username" class="ui-inputfield ui-inputtext ui-widget ui-state-default ui-corner-all" style="width: 100%; box-sizing: border-box;" required="required"/>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label for="j_password" style="display:block; margin-bottom: 5px; font-weight: bold;">Palavra-passe:</label>
+                    <input type="password" id="j_password" name="j_password" class="ui-inputfield ui-inputtext ui-widget ui-state-default ui-corner-all" style="width: 100%; box-sizing: border-box;" required="required"/>
+                </div>
+
+                <button type="submit" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only" style="width: 100%; padding: 10px; cursor: pointer;">
+                    <span class="ui-button-text">Entrar</span>
+                </button>
+            </form>
+        </p:panel>
+    </div>
+</h:body>
+</html>

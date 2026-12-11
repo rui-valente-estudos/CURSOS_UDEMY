@@ -1,0 +1,35 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<ui:composition template="/WEB-INF/template.xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html">
+      
+    <ui:define name="conteudo">
+        <h:form id="formRelStock">
+            <p:panel header="Relatório de Stock Existente">
+                <p:toolbar>
+                    <p:toolbarGroup align="right">
+                        <p:commandButton value="Exportar PDF" icon="pi pi-file-pdf" style="margin-right: 5px;" ajax="false">
+                            <p:dataExporter type="pdf" target="dtRelStk" fileName="relatorio_stock"/>
+                        </p:commandButton>
+                        <p:commandButton value="Exportar Excel" icon="pi pi-file-excel" ajax="false">
+                            <p:dataExporter type="xls" target="dtRelStk" fileName="relatorio_stock"/>
+                        </p:commandButton>
+                    </p:toolbarGroup>
+                </p:toolbar>
+
+                <p:dataTable id="dtRelStk" var="stk" value="#{relatorioBean.stocks}" paginator="true" rows="15">
+                    <p:column headerText="SKU"><h:outputText value="#{stk.produto.sku}"/></p:column>
+                    <p:column headerText="Produto"><h:outputText value="#{stk.produto.nome}"/></p:column>
+                    <p:column headerText="Qtd. Disponível"><h:outputText value="#{stk.quantidadeDisponivel}"/></p:column>
+                    <p:column headerText="Qtd. Reservada"><h:outputText value="#{stk.quantidadeReservada}"/></p:column>
+                    <p:column headerText="Stock Mínimo"><h:outputText value="#{stk.stockMinimo}"/></p:column>
+                    <p:column headerText="Situação">
+                        <h:outputText value="#{stk.quantidadeDisponivel le stk.stockMinimo ? 'ABAIXO DO MÍNIMO' : 'NORMAL'}"/>
+                    </p:column>
+                </p:dataTable>
+            </p:panel>
+        </h:form>
+    </ui:define>
+</ui:composition>

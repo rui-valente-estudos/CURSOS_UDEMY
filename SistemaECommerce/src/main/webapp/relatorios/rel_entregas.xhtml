@@ -1,0 +1,33 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<ui:composition template="/WEB-INF/template.xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html">
+      
+    <ui:define name="conteudo">
+        <h:form id="formRelEntregas">
+            <p:panel header="Relatório de Entregas Efetuadas">
+                <p:toolbar>
+                    <p:toolbarGroup align="right">
+                        <p:commandButton value="Exportar PDF" icon="pi pi-file-pdf" style="margin-right: 5px;" ajax="false">
+                            <p:dataExporter type="pdf" target="dtRelEnt" fileName="relatorio_entregas"/>
+                        </p:commandButton>
+                        <p:commandButton value="Exportar Excel" icon="pi pi-file-excel" ajax="false">
+                            <p:dataExporter type="xls" target="dtRelEnt" fileName="relatorio_entregas"/>
+                        </p:commandButton>
+                    </p:toolbarGroup>
+                </p:toolbar>
+
+                <p:dataTable id="dtRelEnt" var="ent" value="#{relatorioBean.entregas}" paginator="true" rows="15">
+                    <p:column headerText="Encomenda"><h:outputText value="#{ent.envio.encomenda.codigoEncomenda}"/></p:column>
+                    <p:column headerText="Transportadora"><h:outputText value="#{ent.envio.transportadora}"/></p:column>
+                    <p:column headerText="Rastreio"><h:outputText value="#{ent.envio.codigoRastreio}"/></p:column>
+                    <p:column headerText="Data Entrega"><h:outputText value="#{ent.dataEntrega}"/></p:column>
+                    <p:column headerText="Recebido Por"><h:outputText value="#{ent.recebidoPor}"/></p:column>
+                    <p:column headerText="Estado"><h:outputText value="#{ent.estadoEntrega}"/></p:column>
+                </p:dataTable>
+            </p:panel>
+        </h:form>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,33 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<ui:composition template="/WEB-INF/template.xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html">
+      
+    <ui:define name="conteudo">
+        <h:form id="formRelFaturacao">
+            <p:panel header="Relatório de Faturação">
+                <p:toolbar>
+                    <p:toolbarGroup align="right">
+                        <p:commandButton value="Exportar PDF" icon="pi pi-file-pdf" style="margin-right: 5px;" ajax="false">
+                            <p:dataExporter type="pdf" target="tabelaFaturas" fileName="relatorio_faturacao"/>
+                        </p:commandButton>
+                        <p:commandButton value="Exportar Excel" icon="pi pi-file-excel" ajax="false">
+                            <p:dataExporter type="xls" target="tabelaFaturas" fileName="relatorio_faturacao"/>
+                        </p:commandButton>
+                    </p:toolbarGroup>
+                </p:toolbar>
+
+                <p:dataTable id="tabelaFaturas" var="fat" value="#{relatorioBean.faturas}" paginator="true" rows="15">
+                    <p:column headerText="Nº Fatura"><h:outputText value="#{fat.numeroFatura}"/></p:column>
+                    <p:column headerText="Encomenda"><h:outputText value="#{fat.encomenda.codigoEncomenda}"/></p:column>
+                    <p:column headerText="Data Emissão"><h:outputText value="#{fat.dataEmissao}"/></p:column>
+                    <p:column headerText="Valor s/ IVA (€)"><h:outputText value="#{fat.valorSemIva}"/></p:column>
+                    <p:column headerText="IVA (€)"><h:outputText value="#{fat.valorIva}"/></p:column>
+                    <p:column headerText="Total (€)"><h:outputText value="#{fat.valorTotal}"/></p:column>
+                </p:dataTable>
+            </p:panel>
+        </h:form>
+    </ui:define>
+</ui:composition>

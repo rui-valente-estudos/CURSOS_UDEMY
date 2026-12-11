@@ -1,0 +1,74 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<ui:composition template="/layout/template.xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+
+    <ui:define name="content">
+    
+    <p:staticMessage severity="error" summary="Acesso Negado" 
+                 detail="O seu perfil de Enfermeiro não tem permissão para aceder à gestão de utilizadores." 
+                 rendered="#{param.acessoNegado == 'true'}" 
+                 style="width: 100%; margin-bottom: 15px;" />
+                 
+        <h:form id="formDashboard">
+            <h2>Bem-vindo(a), #{loginBean.utilizadorLogado.username}</h2>
+            <p style="color: #666; margin-bottom: 20px;">
+                Perfil ativo: <strong>#{loginBean.utilizadorLogado.perfil}</strong>
+            </p>
+
+            <!-- Cartões de Indicadores (KPIs) -->
+            <p:panelGrid columns="3" layout="grid" styleClass="ui-panelgrid-blank" style="margin-bottom: 25px;">
+                <p:panel header="Consultas Hoje" style="text-align: center;">
+                    <h1 style="color: #2980b9; margin: 10px 0;">#{dashboardBean.totalConsultasHoje}</h1>
+                    <p:button value="Abrir Agenda" outcome="pretty:agenda" icon="pi pi-calendar" />
+                </p:panel>
+
+                <p:panel header="Pacientes Registados" style="text-align: center;">
+                    <h1 style="color: #27ae60; margin: 10px 0;">#{dashboardBean.totalPacientes}</h1>
+                    <p:button value="Ver Pacientes" outcome="pretty:pacientes" icon="pi pi-users" />
+                </p:panel>
+
+                <p:panel header="Corpo Clínico" style="text-align: center;">
+                    <h1 style="color: #8e44ad; margin: 10px 0;">#{dashboardBean.totalMedicos}</h1>
+                    <span style="color: #7f8c8d; font-size: 0.9em;">Médicos no sistema</span>
+                </p:panel>
+            </p:panelGrid>
+
+            <!-- Tabela de Consultas do Dia -->
+            <p:panel header="Agenda Rápida - Consultas de Hoje">
+                <p:dataTable var="cons" value="#{dashboardBean.consultasHoje}" 
+                             emptyMessage="Não existem consultas marcadas para o dia de hoje.">
+                    
+                    <p:column headerText="Horário" style="width: 130px; text-align: center;">
+                        <h:outputText value="#{cons.dataInicio}">
+                            <f:convertDateTime pattern="HH:mm" />
+                        </h:outputText>
+                        <h:outputText value=" - " />
+                        <h:outputText value="#{cons.dataFim}">
+                            <f:convertDateTime pattern="HH:mm" />
+                        </h:outputText>
+                    </p:column>
+
+                    <p:column headerText="Paciente">
+                        <h:outputText value="#{cons.paciente.nome} (#{cons.paciente.numeroUtente})" />
+                    </p:column>
+
+                    <p:column headerText="Médico / Especialidade">
+                        <h:outputText value="#{cons.medico.nome} - #{cons.medico.especialidade}" />
+                    </p:column>
+
+                    <p:column headerText="Estado" style="width: 120px; text-align: center;">
+                        <p:outputLabel value="#{cons.estado}" severity="#{cons.estado == 'AGENDADA' ? 'info' : 'success'}" />
+                    </p:column>
+
+                    <p:column headerText="Comprovativo" style="width: 110px; text-align: center;">
+                        <p:commandButton icon="pi pi-file-pdf" title="Imprimir Consulta" ajax="false"
+                                         action="#{relatorioBean.gerarPdfConsulta(cons.id)}" />
+                    </p:column>
+                </p:dataTable>
+            </p:panel>
+        </h:form>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,47 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<ui:composition template="/layout/template.xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+       
+
+    <ui:define name="content">
+        <h:form id="formAgenda">
+            <p:schedule id="schedule" value="#{agendaBean.eventModel}" widgetVar="myschedule" timeZone="Europe/Lisbon" locale="pt">
+                <p:ajax event="dateSelect" listener="#{agendaBean.onDateSelect}" update="detalhesConsulta" oncomplete="PF('eventDialog').show();" />
+                <p:ajax event="eventSelect" listener="#{agendaBean.onEventSelect}" update="detalhesConsulta" oncomplete="PF('eventDialog').show();" />
+            </p:schedule>
+
+            <p:dialog widgetVar="eventDialog" header="Detalhes da Consulta" showEffect="clip" hideEffect="clip" modal="true">
+                <h:panelGrid id="detalhesConsulta" columns="2" cellpadding="5">
+                    <p:outputLabel value="Médico:" />
+                    <p:selectOneMenu value="#{agendaBean.medicoId}" required="true">
+                        <f:selectItems value="#{agendaBean.medicos}" var="m" itemLabel="#{m.nome} (#{m.especialidade})" itemValue="#{m.id}" />
+                    </p:selectOneMenu>
+
+                    <p:outputLabel value="Paciente:" />
+                    <p:selectOneMenu value="#{agendaBean.pacienteId}" required="true">
+                        <f:selectItems value="#{agendaBean.pacientes}" var="p" itemLabel="#{p.nome} - #{p.numeroUtente}" itemValue="#{p.id}" />
+                    </p:selectOneMenu>
+
+                    <p:outputLabel value="Início:" />
+                    <p:calendar value="#{agendaBean.consultaSelecionada.dataInicio}" pattern="dd/MM/yyyy HH:mm" />
+
+                    <p:outputLabel value="Fim:" />
+                    <p:calendar value="#{agendaBean.consultaSelecionada.dataFim}" pattern="dd/MM/yyyy HH:mm" />
+
+                    <p:outputLabel value="Observações:" />
+                    <p:inputTextarea value="#{agendaBean.consultaSelecionada.observacoes}" rows="3" cols="30" />
+
+                    <p:commandButton value="Guardar e Notificar" action="#{agendaBean.salvarConsulta}" 
+                                     update="schedule :messages" oncomplete="PF('eventDialog').hide();" />
+
+                    <p:commandButton value="Gerar PDF Consulta" ajax="false" icon="pi pi-file-pdf"
+                                     rendered="#{agendaBean.consultaSelecionada.id != null}"
+                                     action="#{relatorioBean.gerarPdfConsulta(agendaBean.consultaSelecionada.id)}" />
+                </h:panelGrid>
+            </p:dialog>
+        </h:form>
+    </ui:define>
+</ui:composition>

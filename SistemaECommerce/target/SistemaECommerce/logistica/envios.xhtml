@@ -1,0 +1,47 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<ui:composition template="/WEB-INF/template.xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+      
+    <ui:define name="conteudo">
+        <h:form id="formEnvios">
+            <p:panel header="Registo de Expedição / Envios">
+                <p:panelGrid columns="2" layout="grid" styleClass="ui-noborder" style="max-width: 600px;">
+                    <p:outputLabel for="enc" value="Encomenda a Expedir:"/>
+                    <p:selectOneMenu id="enc" value="#{logisticaBean.novoEnvio.encomenda}" converter="omnifaces.SelectItemsConverter" required="true">
+                        <f:selectItems value="#{logisticaBean.encomendasProntasEnvio}" var="e"
+                                       itemLabel="#{e.codigoEncomenda} - #{e.cliente.nome}" itemValue="#{e}"/>
+                    </p:selectOneMenu>
+
+                    <p:outputLabel for="transp" value="Transportadora:"/>
+                    <p:selectOneMenu id="transp" value="#{logisticaBean.novoEnvio.transportadora}" required="true">
+                        <f:selectItem itemLabel="CTT Expresso" itemValue="CTT Expresso"/>
+                        <f:selectItem itemLabel="DPD" itemValue="DPD"/>
+                        <f:selectItem itemLabel="DHL" itemValue="DHL"/>
+                    </p:selectOneMenu>
+
+                    <p:outputLabel for="rastreio" value="Código de Rastreio:"/>
+                    <p:inputText id="rastreio" value="#{logisticaBean.novoEnvio.codigoRastreio}" required="true"/>
+
+                    <p:outputLabel for="prev" value="Previsão de Entrega:"/>
+                    <p:datePicker id="prev" value="#{logisticaBean.novoEnvio.previsaoEntrega}" pattern="yyyy-MM-dd"/>
+                </p:panelGrid>
+
+                <p:commandButton value="Registar Envio" icon="pi pi-send" actionListener="#{logisticaBean.registarEnvio}"
+                                 update="@form :mensagensGlobais" style="margin-top: 10px;"/>
+
+                <p:separator/>
+
+                <p:dataTable var="env" value="#{logisticaBean.listaEnvios}" paginator="true" rows="10">
+                    <p:column headerText="Encomenda"><h:outputText value="#{env.encomenda.codigoEncomenda}"/></p:column>
+                    <p:column headerText="Transportadora"><h:outputText value="#{env.transportadora}"/></p:column>
+                    <p:column headerText="Rastreio"><h:outputText value="#{env.codigoRastreio}"/></p:column>
+                    <p:column headerText="Data Envio"><h:outputText value="#{env.dataEnvio}"/></p:column>
+                    <p:column headerText="Estado Encomenda"><p:tag value="#{env.encomenda.estado}"/></p:column>
+                </p:dataTable>
+            </p:panel>
+        </h:form>
+    </ui:define>
+</ui:composition>

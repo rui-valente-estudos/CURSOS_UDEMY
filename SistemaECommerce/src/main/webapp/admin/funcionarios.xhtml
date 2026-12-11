@@ -1,0 +1,71 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<ui:composition template="/WEB-INF/template.xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html">
+       
+    <ui:define name="conteudo">
+        <h:form id="formFuncs">
+            <p:panel header="Quadro de Funcionários — Dados Laborais">
+                <p:toolbar>
+                    <p:toolbarGroup>
+                        <p:button value="Novo Funcionário" icon="pi pi-user-plus" outcome="pretty:admin-utilizadores"/>
+                    </p:toolbarGroup>
+                    <p:toolbarGroup align="right">
+                        <p:commandButton value="Exportar PDF" icon="pi pi-file-pdf" ajax="false" styleClass="ui-button-secondary">
+                            <p:dataExporter type="pdf" target="dtFuncs" fileName="quadro_funcionarios"/>
+                        </p:commandButton>
+                    </p:toolbarGroup>
+                </p:toolbar>
+
+                <p:dataTable id="dtFuncs" var="func" value="#{funcionarioBean.funcionarios}" paginator="true" rows="10">
+                    <p:column headerText="Matrícula" sortBy="#{func.matricula}" filterBy="#{func.matricula}">
+                        <h:outputText value="#{func.matricula}" style="font-weight:bold"/>
+                    </p:column>
+                    <p:column headerText="Nome Completo" sortBy="#{func.utilizador.nome}" filterBy="#{func.utilizador.nome}">
+                        <h:outputText value="#{func.utilizador.nome}"/>
+                    </p:column>
+                    <p:column headerText="E-mail Corporativo">
+                        <h:outputText value="#{func.utilizador.email}"/>
+                    </p:column>
+                    <p:column headerText="Cargo" sortBy="#{func.cargo}" filterBy="#{func.cargo}">
+                        <h:outputText value="#{func.cargo}"/>
+                    </p:column>
+                    <p:column headerText="Departamento" sortBy="#{func.departamento}" filterBy="#{func.departamento}">
+                        <h:outputText value="#{func.departamento}"/>
+                    </p:column>
+                    <p:column headerText="Estado">
+                        <p:tag value="#{func.utilizador.ativo ? 'Ativo' : 'Suspenso'}" severity="#{func.utilizador.ativo ? 'success' : 'danger'}"/>
+                    </p:column>
+                    <p:column headerText="Editar" style="width:80px; text-align:center" exportable="false">
+                        <p:commandButton icon="pi pi-pencil" update=":dlgFuncForm" oncomplete="PF('dlgFunc').show()">
+                            <f:setPropertyActionListener value="#{func}" target="#{funcionarioBean.funcionarioSelecionado}"/>
+                        </p:commandButton>
+                    </p:column>
+                </p:dataTable>
+            </p:panel>
+        </h:form>
+
+        <p:dialog header="Editar Dados Laborais" widgetVar="dlgFunc" modal="true" width="420" resizable="false">
+            <h:form id="dlgFuncForm">
+                <p:panelGrid columns="2" layout="grid" styleClass="ui-noborder">
+                    <p:outputLabel value="Funcionário:"/>
+                    <h:outputText value="#{funcionarioBean.funcionarioSelecionado.utilizador.nome}" style="font-weight:bold"/>
+
+                    <p:outputLabel for="mat" value="Matrícula:"/>
+                    <p:inputText id="mat" value="#{funcionarioBean.funcionarioSelecionado.matricula}" required="true"/>
+
+                    <p:outputLabel for="cargo" value="Cargo:"/>
+                    <p:inputText id="cargo" value="#{funcionarioBean.funcionarioSelecionado.cargo}" required="true"/>
+
+                    <p:outputLabel for="dept" value="Departamento:"/>
+                    <p:inputText id="dept" value="#{funcionarioBean.funcionarioSelecionado.departamento}"/>
+                </p:panelGrid>
+
+                <p:commandButton value="Guardar" icon="pi pi-check" actionListener="#{funcionarioBean.atualizarDadosLaborais}"
+                                 update=":formFuncs:dtFuncs :mensagensGlobais" oncomplete="if (!args.validationFailed) PF('dlgFunc').hide()"/>
+            </h:form>
+        </p:dialog>
+    </ui:define>
+</ui:composition>

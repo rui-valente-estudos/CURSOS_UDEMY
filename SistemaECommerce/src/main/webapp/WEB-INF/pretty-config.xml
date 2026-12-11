@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pretty-config xmlns="http://ocpsoft.org"
+               xmlns:xsi="http://w3.org"
+               xsi:schemaLocation="http://ocpsoft.org
+                                   http://ocpsoft.org/rewrite-config-prettyfaces.xsd">
+
+    <!-- Autenticação 
+    <url-mapping id="raiz">
+        <pattern value="/" />
+        <pattern value="/entrar" />
+        <view-id value="/login.xhtml" />
+    </url-mapping>
+-->
+    <url-mapping id="login" outbound="false">
+    	 <pattern value="/entrar" />
+        <view-id value="/login.xhtml" />
+    </url-mapping>
+
+    <!-- Administração -->
+    <url-mapping id="admin-utilizadores">
+        <pattern value="/admin/utilizadores" />
+        <view-id value="/admin/utilizadores.xhtml" />
+    </url-mapping>
+
+    <url-mapping id="admin-funcionarios">
+        <pattern value="/admin/funcionarios" />
+        <view-id value="/admin/funcionarios.xhtml" />
+    </url-mapping>
+
+    <!-- Catálogo e Armazém -->
+    <url-mapping id="catalogo-produtos">
+        <pattern value="/catalogo/produtos" />
+        <view-id value="/catalogo/produtos.xhtml" />
+    </url-mapping>
+
+    <url-mapping id="catalogo-stocks">
+        <pattern value="/catalogo/stocks" />
+        <view-id value="/catalogo/stocks.xhtml" />
+    </url-mapping>
+
+    <!-- Vendas e Logística -->
+    <url-mapping id="vendas-encomendas">
+        <pattern value="/vendas/encomendas" />
+        <view-id value="/vendas/encomendas.xhtml" />
+    </url-mapping>
+    
+    <url-mapping id="vendas-encomenda-detalhe">
+    	<pattern value="/vendas/encomendas/detalhe" />
+    	<view-id value="/vendas/encomenda_detalhe.xhtml" />
+	</url-mapping>
+
+    <url-mapping id="logistica-envios">
+        <pattern value="/logistica/envios" />
+        <view-id value="/logistica/envios.xhtml" />
+    </url-mapping>
+
+    <url-mapping id="logistica-entregas">
+        <pattern value="/logistica/entregas" />
+        <view-id value="/logistica/entregas.xhtml" />
+    </url-mapping>
+
+    <!-- Relatórios -->
+    <url-mapping id="relatorio-encomendas">
+        <pattern value="/relatorios/encomendas" />
+        <view-id value="/relatorios/rel_encomendas.xhtml" />
+    </url-mapping>
+
+    <url-mapping id="relatorio-entregas">
+        <pattern value="/relatorios/entregas" />
+        <view-id value="/relatorios/rel_entregas.xhtml" />
+    </url-mapping>
+
+    <url-mapping id="relatorio-stock">
+        <pattern value="/relatorios/stock" />
+        <view-id value="/relatorios/rel_stock.xhtml" />
+    </url-mapping>
+
+    <url-mapping id="relatorio-faturacao">
+        <pattern value="/relatorios/faturacao" />
+        <view-id value="/relatorios/rel_faturacao.xhtml" />
+    </url-mapping>
+
+</pretty-config>

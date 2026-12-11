@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://jcp.org"
+         xmlns:xsi="http://w3.org"
+         xsi:schemaLocation="http://jcp.org http://jcp.org/web-app_4_0.xsd"
+         version="4.0">
+
+    <!-- =====================================================================
+         1. PARÂMETROS DE CONTEXTO (JSF 2.3 + PRIMEFACES)
+         ===================================================================== -->
+    <context-param>
+        <param-name>javax.faces.PROJECT_STAGE</param-name>
+        <param-value>Production</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>primefaces.THEME</param-name>
+        <param-value>saga</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>primefaces.FONT_AWESOME</param-name>
+        <param-value>true</param-value>
+    </context-param>
+
+    <!-- =====================================================================
+         2. SERVLET DO JSF (FACES SERVLET)
+         ===================================================================== -->
+    <servlet>
+        <servlet-name>Faces Servlet</servlet-name>
+        <servlet-class>javax.faces.webapp.FacesServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>Faces Servlet</servlet-name>
+        <url-pattern>*.xhtml</url-pattern>
+    </servlet-mapping>
+
+    <!-- =====================================================================
+         3. FILTROS (ORDEM DE EXECUÇÃO: SEGURANÇA DE ROTA -> REWRITE/PRETTYFACES)
+         ===================================================================== -->
+    <filter-mapping>
+        <filter-name>SegurancaRotaFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+        <dispatcher>REQUEST</dispatcher>
+        <dispatcher>ERROR</dispatcher>
+    </filter-mapping>
+
+    <filter-mapping>
+        <filter-name>OCPsoft Rewrite Filter</filter-name>
+        <url-pattern>/*</url-pattern>
+        <dispatcher>REQUEST</dispatcher>
+        <dispatcher>FORWARD</dispatcher>
+        <dispatcher>ASYNC</dispatcher>
+        <dispatcher>ERROR</dispatcher>
+    </filter-mapping>
+
+    <!-- =====================================================================
+         4. CONFIGURAÇÃO DE SESSÃO E PÁGINA INICIAL
+         ===================================================================== -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+            <secure>true</secure>
+        </cookie-config>
+    </session-config>
+
+    <welcome-file-list>
+        <welcome-file>vendas/encomendas</welcome-file>
+    </welcome-file-list>
+
+    <!-- =====================================================================
+         5. AUTENTICAÇÃO (ELYTRON FORM + BASIC)
+         ===================================================================== -->
+    <login-config>
+        <auth-method>FORM</auth-method>
+        <realm-name>EcommerceJdbcRealm</realm-name>
+        <form-login-config>
+            <form-login-page>/entrar</form-login-page>
+            <form-error-page>/entrar?erro=true</form-error-page>
+        </form-login-config>
+    </login-config>
+
+    <!-- =====================================================================
+         6. RESTRIÇÕES DE SEGURANÇA E TRANSPORTE HTTPS (CONFIDENTIAL)
+         ===================================================================== -->
+    
+    <!-- 6.1 Força redirecionamento automático HTTP -> HTTPS em toda a aplicação -->
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>Forcar HTTPS Global</web-resource-name>
+            <url-pattern>/*</url-pattern>
+        </web-resource-collection>
+        <user-data-constraint>
+            <transport-guarantee>CONFIDENTIAL</transport-guarantee>
+        </user-data-constraint>
+    </security-constraint>
+
+    <!-- 6.2 Área Administrativa (Exclusivo ADMIN) -->
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>Administracao Utilizadores e Funcionarios</web-resource-name>
+            <url-pattern>/admin/*</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>ADMIN</role-name>
+        </auth-constraint>
+    </security-constraint>
+
+    <!-- 6.3 Catálogo, Logística e Relatórios (ADMIN e FUNCIONARIO) -->
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>Operacoes Internas e Relatorios</web-resource-name>
+            <url-pattern>/catalogo/*</url-pattern>
+            <url-pattern>/logistica/*</url-pattern>
+            <url-pattern>/relatorios/*</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>ADMIN</role-name>
+            <role-name>FUNCIONARIO</role-name>
+        </auth-constraint>
+    </security-constraint>
+
+    <!-- 6.4 Vendas e Encomendas (Todos os perfis autenticados: ADMIN, FUNCIONARIO, CLIENTE) -->
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>Vendas e Encomendas</web-resource-name>
+            <url-pattern>/vendas/*</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>ADMIN</role-name>
+            <role-name>FUNCIONARIO</role-name>
+            <role-name>CLIENTE</role-name>
+        </auth-constraint>
+    </security-constraint>
+
+    <!-- 6.5 API REST (Escrita protegida por HTTP Basic Auth) -->
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>API REST Produtos - Escrita</web-resource-name>
+            <url-pattern>/api/*</url-pattern>
+            <http-method>POST</http-method>
+            <http-method>PUT</http-method>
+            <http-method>DELETE</http-method>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>ADMIN</role-name>
+            <role-name>FUNCIONARIO</role-name>
+        </auth-constraint>
+    </security-constraint>
+
+    <!-- 6.6 Web Service SOAP (Integração Logística protegida por HTTP Basic Auth) -->
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>Web Service SOAP Logistica</web-resource-name>
+            <url-pattern>/LogisticaWS/*</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>ADMIN</role-name>
+            <role-name>FUNCIONARIO</role-name>
+        </auth-constraint>
+    </security-constraint>
+
+    <!-- Declaração dos Perfis (Roles) -->
+    <security-role>
+        <role-name>ADMIN</role-name>
+    </security-role>
+    <security-role>
+        <role-name>FUNCIONARIO</role-name>
+    </security-role>
+    <security-role>
+        <role-name>CLIENTE</role-name>
+    </security-role>
+
+    <!-- =====================================================================
+         7. PÁGINAS DE ERRO PERSONALIZADAS (ROTAS AMIGÁVEIS PRETTYFACES)
+         ===================================================================== -->
+    <error-page>
+        <error-code>403</error-code>
+        <location>/erro/acesso-negado</location>
+    </error-page>
+
+    <error-page>
+        <error-code>404</error-code>
+        <location>/erro/nao-encontrado</location>
+    </error-page>
+
+    <error-page>
+        <error-code>500</error-code>
+        <location>/erro/erro-interno</location>
+    </error-page>
+
+    <error-page>
+        <exception-type>java.lang.Throwable</exception-type>
+        <location>/erro/erro-interno</location>
+    </error-page>
+
+</web-app>

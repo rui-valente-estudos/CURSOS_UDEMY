@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pretty-config>
+  <!-- Arranque na raiz: http://localhost:8080/SistemaHospitalar/ -->
+    <url-mapping id="root">
+        <pattern value="/" />
+        <view-id value="/login.xhtml" />
+    </url-mapping>
+
+ 
+    <!-- URL amigável explícita: http://localhost:8080/SistemaHospitalar/login -->
+    <url-mapping id="login">
+        <pattern value="/login" />
+        <view-id value="/login.xhtml" />
+    </url-mapping>
+
+    <url-mapping id="dashboard">
+        <pattern value="/painel" />
+        <view-id value="/pages/dashboard.xhtml" />
+    </url-mapping>
+
+    <url-mapping id="agenda">
+        <pattern value="/agenda-consultas" />
+        <view-id value="/pages/agenda.xhtml" />
+    </url-mapping>
+
+    <url-mapping id="pacientes">
+        <pattern value="/gestao-pacientes" />
+        <view-id value="/pages/pacientes.xhtml" />
+    </url-mapping>
+
+    <url-mapping id="utilizadores">
+        <pattern value="/gestao-utilizadores" />
+        <view-id value="/pages/utilizadores.xhtml" />
+    </url-mapping>>
+    
+    <url-mapping id="acessoNegado">
+    <pattern value="/acesso-negado" />
+    <view-id value="/pages/acesso-negado.xhtml" />
+	</url-mapping>
+
+    </pretty-config>
+<!-- 
+<pretty-config xmlns="http://ocpsoft.org"
+               xmlns:xsi="http://w3.org"
+               xsi:schemaLocation="http://ocpsoft.org
+               https://ocpsoft.org">
+
+
+ -->

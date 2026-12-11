@@ -1,0 +1,127 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<ui:composition template="/layout/template.xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+       
+
+    <ui:define name="content">
+
+        <style type="text/css">            
+            .evento-agendada, .evento-agendada .fc-content {
+                background-color: #2980b9 !important;
+                border-color: #2471a3 !important;
+                color: #ffffff !important;
+            }
+            .evento-concluida, .evento-concluida .fc-content {
+                background-color: #27ae60 !important;
+                border-color: #229954 !important;
+                color: #ffffff !important;
+            }
+
+            /* Vermelho riscado: Consulta Cancelada */
+            .evento-cancelada, .evento-cancelada .fc-content {
+                background-color: #c0392b !important;
+                border-color: #a93226 !important;
+                color: #ffffff !important;
+                text-decoration: line-through;
+                opacity: 0.85;
+            }
+
+            .legenda-container {
+                display: flex;
+                gap: 20px;
+                margin-bottom: 15px;
+                align-items: center;
+                font-size: 0.9em;
+            }
+
+            .legenda-box {
+                display: inline-block;
+                width: 14px;
+                height: 14px;
+                border-radius: 3px;
+                margin-right: 6px;
+                vertical-align: middle;
+            }
+        </style>
+    
+    
+    
+        <h:form id="formAgenda">
+          <!-- Legenda de Cores -->
+            <div class="legenda-container">
+                <strong>Estados da Consulta:</strong>
+                <span><i class="legenda-box" style="background-color: #2980b9;"></i>Agendada</span>
+                <span><i class="legenda-box" style="background-color: #27ae60;"></i>Concluída</span>
+                <span><i class="legenda-box" style="background-color: #c0392b;"></i>Cancelada</span>
+            </div>
+                
+<p:schedule id="schedule" value="#{agendaBean.eventModel}" widgetVar="myschedule" 
+            timeZone="Europe/Lisbon" locale="pt"
+            draggable="true" resizable="true" view="timeGridWeek">
+    
+    <p:ajax event="dateSelect" listener="#{agendaBean.onDateSelect}" update="detalhesConsulta botoesConsulta" oncomplete="PF('eventDialog').show();" />
+    <p:ajax event="eventSelect" listener="#{agendaBean.onEventSelect}" update="detalhesConsulta botoesConsulta" oncomplete="PF('eventDialog').show();" />
+    <p:ajax event="eventMove" listener="#{agendaBean.onEventMove}" update="schedule :messages" />
+    <p:ajax event="eventResize" listener="#{agendaBean.onEventResize}" update="schedule :messages" />
+</p:schedule>
+
+<p:dialog widgetVar="eventDialog" header="Detalhes da Consulta" showEffect="clip" hideEffect="clip" modal="true">
+    <h:panelGrid id="detalhesConsulta" columns="2" cellpadding="5">
+        <p:outputLabel value="Médico:" />
+        <p:selectOneMenu value="#{agendaBean.medicoId}" required="true">
+            <f:selectItems value="#{agendaBean.medicos}" var="m" itemLabel="#{m.nome} (#{m.especialidade})" itemValue="#{m.id}" />
+        </p:selectOneMenu>
+
+        <p:outputLabel value="Paciente:" />
+        <p:selectOneMenu value="#{agendaBean.pacienteId}" required="true">
+            <f:selectItems value="#{agendaBean.pacientes}" var="p" itemLabel="#{p.nome} - #{p.numeroUtente}" itemValue="#{p.id}" />
+        </p:selectOneMenu>
+
+        <p:outputLabel value="Início:" />
+        <p:calendar value="#{agendaBean.consultaSelecionada.dataInicio}" pattern="dd/MM/yyyy HH:mm" />
+
+        <p:outputLabel value="Fim:" />
+        <p:calendar value="#{agendaBean.consultaSelecionada.dataFim}" pattern="dd/MM/yyyy HH:mm" />
+
+        <p:outputLabel value="Observações Clínicas:" />
+        <p:inputTextarea value="#{agendaBean.consultaSelecionada.observacoes}" rows="3" cols="30"
+                         readonly="#{not loginBean.medico}"
+                         placeholder="#{loginBean.medico ? 'Introduza as notas clínicas...' : 'Apenas leitura para Enfermagem'}" />
+
+        <p:outputLabel value="Estado:" rendered="#{agendaBean.consultaSelecionada.id != null}" />
+        <p:outputLabel value="#{agendaBean.consultaSelecionada.estado}" rendered="#{agendaBean.consultaSelecionada.id != null}"
+               severity="#{agendaBean.consultaSelecionada.estado == 'CANCELADA' ? 'danger' : 'info'}" />
+    </h:panelGrid>
+
+    <div style="margin-top: 15px; display: flex; gap: 8px; justify-content: flex-end;">
+    
+<h:panelGroup id="botoesConsulta" layout="block" style="margin-top: 15px; display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap;">
+        <p:commandButton value="Guardar e Notificar" icon="pi pi-check" action="#{agendaBean.salvarConsulta}" 
+                         update="schedule :messages" oncomplete="PF('eventDialog').hide();" />
+
+        <!-- Botão Concluir Consulta: Pinta o evento de verde no calendário -->
+        <p:commandButton value="Concluir Consulta" icon="pi pi-check-circle" action="#{agendaBean.concluirConsulta}"
+                         rendered="#{loginBean.medico and agendaBean.consultaSelecionada.id != null and agendaBean.consultaSelecionada.estado == 'AGENDADA'}"
+                         update="schedule :messages" oncomplete="PF('eventDialog').hide();"
+                         styleClass="ui-button-success" />
+
+        <!-- Botão Cancelar Consulta: Pinta o evento de vermelho riscado -->
+        <p:commandButton value="Cancelar Consulta" icon="pi pi-times" action="#{agendaBean.cancelarConsulta}"
+                         rendered="#{loginBean.medico and agendaBean.consultaSelecionada.id != null and agendaBean.consultaSelecionada.estado == 'AGENDADA'}"
+                         update="schedule :messages" oncomplete="PF('eventDialog').hide();"
+                         styleClass="ui-button-danger" />
+
+        <p:commandButton value="Gerar PDF" ajax="false" icon="pi pi-file-pdf"
+                         rendered="#{agendaBean.consultaSelecionada.id != null}"
+                         action="#{relatorioBean.gerarPdfConsulta(agendaBean.consultaSelecionada.id)}"
+                         styleClass="ui-button-secondary" />
+    </h:panelGroup>
+
+    </div>
+</p:dialog>
+        </h:form>
+    </ui:define>
+</ui:composition>

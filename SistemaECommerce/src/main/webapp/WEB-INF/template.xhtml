@@ -1,0 +1,66 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+
+<h:head>
+    <title><ui:insert name="titulo">Sistema E-Commerce</ui:insert></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <style>
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f4f6f9;
+        }
+        .conteudo-principal {
+            padding: 20px;
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <h:form id="menuGlobalForm">
+        <p:menubar rendered="#{loginBean.logado}">
+
+            <p:submenu label="Administração" icon="pi pi-cog" rendered="#{loginBean.admin}">
+                <p:menuitem value="Utilizadores" url="#{request.contextPath}/admin/utilizadores" icon="pi pi-users" />
+                <p:menuitem value="Funcionários" url="#{request.contextPath}/admin/funcionarios" icon="pi pi-id-card" />
+            </p:submenu>
+
+            <p:submenu label="Catálogo e Armazém" icon="pi pi-box" rendered="#{loginBean.cliente}">
+                <p:menuitem value="Produtos" url="#{request.contextPath}/catalogo/produtos" icon="pi pi-tags" />
+                <p:menuitem value="Gestão de Stocks" url="#{request.contextPath}/catalogo/stocks" icon="pi pi-database"
+                            rendered="#{loginBean.funcionario}" />
+            </p:submenu>
+
+            <p:submenu label="Vendas e Logística" icon="pi pi-shopping-cart" rendered="#{loginBean.funcionario}">
+                <p:menuitem value="Encomendas" url="#{request.contextPath}/vendas/encomendas" icon="pi pi-list" />
+                <p:menuitem value="Detalhe de Encomenda" url="#{request.contextPath}/vendas/encomendas/detalhe" icon="pi pi-search-plus" />
+                <p:menuitem value="Registo de Envios" url="#{request.contextPath}/logistica/envios" icon="pi pi-send" />
+                <p:menuitem value="Registo de Entregas" url="#{request.contextPath}/logistica/entregas" icon="pi pi-check-circle" />
+            </p:submenu>
+
+            <p:submenu label="Relatórios" icon="pi pi-chart-bar" rendered="#{loginBean.funcionario}">
+                <p:menuitem value="Relatório de Encomendas" url="#{request.contextPath}/relatorios/encomendas" icon="pi pi-file" />
+                <p:menuitem value="Relatório de Entregas" url="#{request.contextPath}/relatorios/entregas" icon="pi pi-truck" />
+                <p:menuitem value="Relatório de Stock" url="#{request.contextPath}/relatorios/stock" icon="pi pi-chart-line" />
+                <p:menuitem value="Relatório de Faturação" url="#{request.contextPath}/relatorios/faturacao" icon="pi pi-euro" />
+            </p:submenu>
+
+            <p:submenu label="#{loginBean.utilizadorLogado.nome} (#{loginBean.utilizadorLogado.perfil.nome})"
+                       icon="pi pi-user" style="margin-left: auto;">
+                <p:menuitem value="Terminar Sessão" action="#{loginBean.sair}" ajax="false" icon="pi pi-sign-out" />
+            </p:submenu>
+
+        </p:menubar>
+    </h:form>
+
+    <div class="conteudo-principal">
+        <p:growl id="mensagensGlobais" showDetail="true" life="5000" />
+        <ui:insert name="conteudo" />
+    </div>
+</h:body>
+</html>
+

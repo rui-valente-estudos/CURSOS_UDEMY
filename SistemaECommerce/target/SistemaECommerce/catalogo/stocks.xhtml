@@ -1,0 +1,52 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<ui:composition template="/WEB-INF/template.xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+      
+    <ui:define name="conteudo">
+        <h:form id="formStocks">
+            <p:panel header="Gestão de Stocks Existentes">
+                <p:dataTable id="dtStocks" var="stk" value="#{stockBean.listaStocks}" paginator="true" rows="15">
+                    <p:column headerText="SKU" sortBy="#{stk.produto.sku}" filterBy="#{stk.produto.sku}">
+                        <h:outputText value="#{stk.produto.sku}"/>
+                    </p:column>
+                    <p:column headerText="Produto" sortBy="#{stk.produto.nome}" filterBy="#{stk.produto.nome}">
+                        <h:outputText value="#{stk.produto.nome}"/>
+                    </p:column>
+                    <p:column headerText="Disponível" sortBy="#{stk.quantidadeDisponivel}">
+                        <p:tag value="#{stk.quantidadeDisponivel}"
+                               severity="#{stk.quantidadeDisponivel le stk.stockMinimo ? 'danger' : 'success'}"/>
+                    </p:column>
+                    <p:column headerText="Reservado">
+                        <h:outputText value="#{stk.quantidadeReservada}"/>
+                    </p:column>
+                    <p:column headerText="Stock Mínimo">
+                        <h:outputText value="#{stk.stockMinimo}"/>
+                    </p:column>
+                    <p:column headerText="Reposição">
+                        <p:commandButton value="Adicionar Stock" icon="pi pi-plus-circle"
+                                         actionListener="#{stockBean.prepararReposicao(stk)}"
+                                         update=":dlgStockForm" oncomplete="PF('dlgStock').show()"/>
+                    </p:column>
+                </p:dataTable>
+            </p:panel>
+        </h:form>
+
+        <p:dialog header="Reposição de Stock" widgetVar="dlgStock" modal="true" width="380" resizable="false">
+            <h:form id="dlgStockForm">
+                <p:panelGrid columns="2" layout="grid" styleClass="ui-noborder">
+                    <p:outputLabel value="Produto:"/>
+                    <h:outputText value="#{stockBean.stockSelecionado.produto.nome}" style="font-weight:bold"/>
+
+                    <p:outputLabel for="qtd" value="Qtd. a Adicionar:"/>
+                    <p:spinner id="qtd" value="#{stockBean.quantidadeAdicionar}" min="1" required="true"/>
+                </p:panelGrid>
+                <p:commandButton value="Confirmar Entrada" icon="pi pi-save" actionListener="#{stockBean.adicionarStock}"
+                                 update=":formStocks:dtStocks :mensagensGlobais"
+                                 oncomplete="if (!args.validationFailed) PF('dlgStock').hide()"/>
+            </h:form>
+        </p:dialog>
+    </ui:define>
+</ui:composition>

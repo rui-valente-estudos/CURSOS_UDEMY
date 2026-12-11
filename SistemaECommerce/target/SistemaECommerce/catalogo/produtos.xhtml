@@ -1,0 +1,77 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<ui:composition template="/WEB-INF/template.xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+                
+    <ui:define name="conteudo">
+        <h:form id="formProdutos">
+            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                <p:commandButton value="Sim" type="button" styleClass="ui-confirmdialog-yes" icon="pi pi-check"/>
+                <p:commandButton value="Não" type="button" styleClass="ui-confirmdialog-no ui-button-secondary" icon="pi pi-times"/>
+            </p:confirmDialog>
+
+            <p:panel header="Gestão de Produtos">
+                <p:toolbar>
+                    <p:toolbarGroup>
+                        <p:commandButton value="Novo Produto" icon="pi pi-plus" actionListener="#{produtoBean.novoProduto}"
+                                         update=":dialogForm" oncomplete="PF('dlgProduto').show()"/>
+                    </p:toolbarGroup>
+                </p:toolbar>
+
+                <p:dataTable id="dtProdutos" var="prod" value="#{produtoBean.produtos}" paginator="true" rows="10">
+                    <p:column headerText="SKU" sortBy="#{prod.sku}" filterBy="#{prod.sku}">
+                        <h:outputText value="#{prod.sku}"/>
+                    </p:column>
+                    <p:column headerText="Nome" sortBy="#{prod.nome}" filterBy="#{prod.nome}">
+                        <h:outputText value="#{prod.nome}"/>
+                    </p:column>
+                    <p:column headerText="Categoria">
+                        <h:outputText value="#{prod.categoria.nome}"/>
+                    </p:column>
+                    <p:column headerText="Preço (€)">
+                        <h:outputText value="#{prod.preco}"/>
+                    </p:column>
+                    <p:column headerText="Ações" style="width:120px; text-align:center">
+                        <p:commandButton icon="pi pi-pencil" update=":dialogForm" oncomplete="PF('dlgProduto').show()"
+                                         styleClass="ui-button-warning" style="margin-right: 5px;">
+                            <f:setPropertyActionListener value="#{prod}" target="#{produtoBean.produtoSelecionado}"/>
+                        </p:commandButton>
+                        <p:commandButton icon="pi pi-trash" actionListener="#{produtoBean.remover(prod)}"
+                                         update="dtProdutos :mensagensGlobais" styleClass="ui-button-danger">
+                            <p:confirm header="Confirmação" message="Deseja desativar este produto?" icon="pi pi-exclamation-triangle"/>
+                        </p:commandButton>
+                    </p:column>
+                </p:dataTable>
+            </p:panel>
+        </h:form>
+
+        <p:dialog header="Detalhes do Produto" widgetVar="dlgProduto" modal="true" resizable="false" width="460">
+            <h:form id="dialogForm">
+                <p:panelGrid columns="2" layout="grid" styleClass="ui-noborder">
+                    <p:outputLabel for="sku" value="SKU:"/>
+                    <p:inputText id="sku" value="#{produtoBean.produtoSelecionado.sku}" required="true"/>
+
+                    <p:outputLabel for="nome" value="Nome:"/>
+                    <p:inputText id="nome" value="#{produtoBean.produtoSelecionado.nome}" required="true"/>
+
+                    <p:outputLabel for="cat" value="Categoria:"/>
+                    <p:selectOneMenu id="cat" value="#{produtoBean.produtoSelecionado.categoria}" converter="omnifaces.SelectItemsConverter" required="true">
+                        <f:selectItems value="#{produtoBean.categorias}" var="c" itemLabel="#{c.nome}" itemValue="#{c}"/>
+                    </p:selectOneMenu>
+
+                    <p:outputLabel for="preco" value="Preço (€):"/>
+                    <p:inputNumber id="preco" value="#{produtoBean.produtoSelecionado.preco}" decimalPlaces="2" required="true"/>
+
+                    <p:outputLabel for="desc" value="Descrição:"/>
+                    <p:inputTextarea id="desc" value="#{produtoBean.produtoSelecionado.descricao}" rows="3"/>
+                </p:panelGrid>
+
+                <p:commandButton value="Guardar" icon="pi pi-check" actionListener="#{produtoBean.guardar}"
+                                 update=":formProdutos:dtProdutos :mensagensGlobais"
+                                 oncomplete="if (!args.validationFailed) PF('dlgProduto').hide()"/>
+            </h:form>
+        </p:dialog>
+    </ui:define>
+</ui:composition>

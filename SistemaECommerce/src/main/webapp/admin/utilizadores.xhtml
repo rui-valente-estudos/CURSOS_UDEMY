@@ -1,0 +1,136 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<ui:composition template="/WEB-INF/template.xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+
+    <ui:define name="titulo">Gestão de Utilizadores</ui:define>
+
+    <ui:define name="conteudo">
+        <h:form id="formLista">
+            <p:panel header="Administração - Gestão de Utilizadores">
+
+                <p:toolbar style="margin-bottom: 15px;">
+                    <p:toolbarGroup>
+                        <p:commandButton value="Novo Utilizador" icon="pi pi-plus"
+                                         actionListener="#{utilizadorBean.prepararNovo()}"
+                                         update=":formDialog"
+                                         oncomplete="PF('dlgUtilizador').show()"
+                                         styleClass="ui-button-success" />
+                    </p:toolbarGroup>
+                </p:toolbar>
+
+                <p:dataTable id="tabelaUtilizadores" var="u" value="#{utilizadorBean.utilizadores}"
+                             widgetVar="dtUtilizadores"
+                             filteredValue="#{utilizadorBean.utilizadoresFiltrados}"
+                             paginator="true" rows="10" paginatorPosition="bottom"
+                             emptyMessage="Nenhum utilizador encontrado."
+                             reflow="true">
+
+                    <f:facet name="header">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span>Lista de Utilizadores</span>
+                            <p:inputText id="globalFilter" onkeyup="PF('dtUtilizadores').filter()"
+                                         style="width: 250px;" placeholder="Pesquisar..." />
+                        </div>
+                    </f:facet>
+
+                    <p:column headerText="ID" sortBy="#{u.id}" style="width: 60px; text-align: center;">
+                        <h:outputText value="#{u.id}" />
+                    </p:column>
+
+                    <p:column headerText="Nome" sortBy="#{u.nome}" filterBy="#{u.nome}" filterMatchMode="contains">
+                        <h:outputText value="#{u.nome}" />
+                    </p:column>
+
+                    <p:column headerText="E-mail" sortBy="#{u.email}" filterBy="#{u.email}" filterMatchMode="contains">
+                        <h:outputText value="#{u.email}" />
+                    </p:column>
+
+                    <p:column headerText="Perfil" sortBy="#{u.perfil.nome}" style="width: 140px; text-align: center;">
+                        <p:tag value="#{u.perfil.nome}"
+                               severity="#{u.perfil.nome eq 'ADMIN' ? 'danger' : (u.perfil.nome eq 'FUNCIONARIO' ? 'warning' : 'info')}" />
+                    </p:column>
+
+                    <p:column headerText="Estado" sortBy="#{u.ativo}" style="width: 100px; text-align: center;">
+                        <p:tag value="#{u.ativo ? 'Ativo' : 'Inativo'}"
+                               severity="#{u.ativo ? 'success' : 'secondary'}" />
+                    </p:column>
+
+                    <p:column headerText="Ações" style="width: 110px; text-align: center;">
+                        <p:commandButton icon="pi pi-pencil" title="Editar"
+                                         actionListener="#{utilizadorBean.prepararEdicao(u)}"
+                                         update=":formDialog"
+                                         oncomplete="PF('dlgUtilizador').show()"
+                                         styleClass="ui-button-rounded ui-button-warning"
+                                         style="margin-right: 5px;" />
+
+                        <p:commandButton icon="pi pi-trash" title="Eliminar"
+                                         actionListener="#{utilizadorBean.eliminar(u)}"
+                                         update="tabelaUtilizadores :mensagensGlobais"
+                                         styleClass="ui-button-rounded ui-button-danger">
+                            <p:confirm header="Confirmar Exclusão"
+                                       message="Tem a certeza que deseja eliminar #{u.nome}?"
+                                       icon="pi pi-exclamation-triangle" />
+                        </p:commandButton>
+                    </p:column>
+                </p:dataTable>
+
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Sim" type="button" styleClass="ui-confirmdialog-yes ui-button-danger" icon="pi pi-check" />
+                    <p:commandButton value="Não" type="button" styleClass="ui-confirmdialog-no ui-button-secondary" icon="pi pi-times" />
+                </p:confirmDialog>
+
+            </p:panel>
+        </h:form>
+
+        <p:dialog header="Dados do Utilizador" widgetVar="dlgUtilizador" modal="true"
+                  resizable="false" width="450" showEffect="fade" hideEffect="fade">
+            <h:form id="formDialog">
+                <p:messages id="msgDialog" showDetail="true" closable="true" />
+
+                <h:panelGrid columns="2" cellpadding="6" style="width: 100%;"
+                             rendered="#{utilizadorBean.utilizadorSelecionado != null}">
+
+                    <p:outputLabel for="nome" value="Nome:*" />
+                    <p:inputText id="nome" value="#{utilizadorBean.utilizadorSelecionado.nome}"
+                                 required="true" requiredMessage="O nome é obrigatório." style="width: 100%;" />
+
+                    <p:outputLabel for="email" value="E-mail:*" />
+                    <p:inputText id="email" value="#{utilizadorBean.utilizadorSelecionado.email}"
+                                 required="true" requiredMessage="O e-mail é obrigatório." style="width: 100%;" />
+
+                    <p:outputLabel for="perfil" value="Perfil:*" />
+                    <p:selectOneMenu id="perfil" value="#{utilizadorBean.utilizadorSelecionado.perfil.id}"
+                                     required="true" requiredMessage="Selecione um perfil." style="width: 100%;">
+                        <f:selectItem itemLabel="Selecione..." itemValue="" noSelectionOption="true" />
+                        <f:selectItems value="#{utilizadorBean.perfis}" var="p"
+                                       itemLabel="#{p.nome}" itemValue="#{p.id}" />
+                    </p:selectOneMenu>
+
+                    <p:outputLabel for="pass" value="Palavra-passe:" />
+                    <p:password id="pass" value="#{utilizadorBean.novaPassword}"
+                                feedback="false"
+                                placeholder="Obrigatória ao criar (vazio para manter)"
+                                style="width: 100%;" />
+
+                    <p:outputLabel for="ativo" value="Ativo:" />
+                    <p:selectBooleanCheckbox id="ativo" value="#{utilizadorBean.utilizadorSelecionado.ativo}" />
+                </h:panelGrid>
+
+                <div style="margin-top: 15px; text-align: right;">
+                    <p:commandButton value="Cancelar" icon="pi pi-times" type="button"
+                                     onclick="PF('dlgUtilizador').hide()"
+                                     styleClass="ui-button-secondary" style="margin-right: 8px;" />
+
+                    <p:commandButton value="Guardar" icon="pi pi-check"
+                                     actionListener="#{utilizadorBean.guardar()}"
+                                     update="msgDialog :formLista:tabelaUtilizadores :mensagensGlobais"
+                                     oncomplete="if (!args.validationFailed) PF('dlgUtilizador').hide()"
+                                     styleClass="ui-button-primary" />
+                </div>
+            </h:form>
+        </p:dialog>
+    </ui:define>
+</ui:composition>

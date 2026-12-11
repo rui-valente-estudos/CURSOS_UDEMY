@@ -1,0 +1,25 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<ui:composition template="/layout/template.xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+
+<ui:define name="content">
+        <div style="display: flex; justify-content: center; align-items: center; min-height: 60vh;">
+            <p:panel header="Acesso Negado (Erro 403)" style="width: 480px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                <i class="pi pi-lock" style="font-size: 3.5rem; color: #c0392b; margin: 15px 0;"></i>
+                
+                <h3>Permissões Insuficientes</h3>
+                <p style="color: #555; margin-bottom: 20px;">
+                    O utilizador <strong>#{loginBean.utilizadorLogado.username}</strong> 
+                    (Perfil: <strong>#{loginBean.utilizadorLogado.perfil}</strong>) não tem autorização 
+                    para aceder a esta funcionalidade.
+                </p>
+
+                <p:button value="Voltar ao Painel Principal" outcome="pretty:dashboard" icon="pi pi-arrow-left" />
+            </p:panel>
+        </div>
+    </ui:define>
+</ui:composition>
+
