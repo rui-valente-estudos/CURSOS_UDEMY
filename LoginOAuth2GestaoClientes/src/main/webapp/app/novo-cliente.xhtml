@@ -1,0 +1,51 @@
+<ui:composition template="/WEB-INF/template.xhtml"
+ xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html" 
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core"
+       xmlns:ui="http://java.sun.com/jsf/facelets">
+
+    <ui:define name="conteudo">
+        <h:form id="formNovoCliente">
+            <p:panel header="Registar Novo Cliente" style="max-width: 500px; margin: auto;">
+                
+                <f:facet name="actions">
+                    <p:button value="Voltar" 
+                              outcome="/app/clientes.xhtml" 
+                              icon="pi pi-arrow-left" 
+                              styleClass="ui-button-flat ui-button-plain" />
+                </f:facet>
+
+                <p:messages showDetail="true"/>
+
+                <div class="p-field" style="margin-bottom: 15px;">
+                    <p:outputLabel for="nome" value="Nome Completo:" style="display:block;"/>
+                    <p:inputText id="nome" value="#{clienteBean.novoCliente.nome}" required="true" style="width:100%;"/>
+                </div>
+
+                <div class="p-field" style="margin-bottom: 15px;">
+                    <p:outputLabel for="email" value="E-mail:" style="display:block;"/>
+                    <p:inputText id="email" value="#{clienteBean.novoCliente.email}" required="true" style="width:100%;"/>
+                </div>
+
+                <div class="p-field" style="margin-bottom: 20px;">
+                    <p:outputLabel for="tel" value="Telefone:" style="display:block;"/>
+                    <p:inputText id="tel" value="#{clienteBean.novoCliente.telefone}" style="width:100%;"/>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <p:commandButton value="Gravar Cliente" 
+                                     action="#{clienteBean.salvar}" 
+                                     update="@form" 
+                                     icon="pi pi-save" 
+                                     styleClass="ui-button-success" />
+
+                    <p:button value="Voltar" 
+                              outcome="/app/clientes.xhtml" 
+                              icon="pi pi-arrow-left" 
+                              styleClass="ui-button-secondary" />
+                </div>
+            </p:panel>
+        </h:form>
+    </ui:define>
+</ui:composition>

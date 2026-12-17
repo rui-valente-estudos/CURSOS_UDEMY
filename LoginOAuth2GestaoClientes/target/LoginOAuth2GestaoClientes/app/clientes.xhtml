@@ -1,0 +1,42 @@
+<ui:composition template="/WEB-INF/template.xhtml"
+              xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core"
+       xmlns:ui="http://java.sun.com/jsf/facelets">
+
+    <ui:define name="conteudo">
+        <h:form id="formClientes">
+            <p:growl id="msgs" showDetail="true"/>
+
+            <p:panel header="Lista de Clientes">
+                <p:dataTable var="c" value="#{clienteBean.clientes}" 
+                             filteredValue="#{clienteBean.clientesFiltrados}"
+                             paginator="true" rows="10" emptyMessage="Nenhum cliente encontrado.">
+                    
+                    <p:column headerText="ID" sortBy="#{c.id}" style="width:60px;">
+                        <h:outputText value="#{c.id}"/>
+                    </p:column>
+
+                    <p:column headerText="Nome" sortBy="#{c.nome}" filterBy="#{c.nome}" filterMatchMode="contains">
+                        <h:outputText value="#{c.nome}"/>
+                    </p:column>
+
+                    <p:column headerText="E-mail" sortBy="#{c.email}" filterBy="#{c.email}" filterMatchMode="contains">
+                        <h:outputText value="#{c.email}"/>
+                    </p:column>
+
+                    <p:column headerText="Telefone" filterBy="#{c.telefone}" filterMatchMode="contains">
+                        <h:outputText value="#{c.telefone}"/>
+                    </p:column>
+
+                    <p:column headerText="Data Registo" sortBy="#{c.dataCriacao}">
+                        <h:outputText value="#{c.dataCriacao}">
+                            <f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+                        </h:outputText>
+                    </p:column>
+                </p:dataTable>
+            </p:panel>
+        </h:form>
+    </ui:define>
+</ui:composition>

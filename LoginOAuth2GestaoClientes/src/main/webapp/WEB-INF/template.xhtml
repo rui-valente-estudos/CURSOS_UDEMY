@@ -1,0 +1,62 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+
+<h:head>
+    <title>Gestão de Clientes</title>
+</h:head>
+<h:body>
+    <h:form id="menuForm">
+        <!-- Verifica novas notificações JMS a cada 10 segundos 
+        <p:poll interval="10" listener="#{clienteBean.carregarDados}" update="btnNotif painelNotif" />
+		-->
+		<!-- Comando remoto chamado pelo WebSocket quando chega mensagem do MDB -->
+        <p:remoteCommand name="atualizarViaPush" 
+                         actionListener="#{clienteBean.carregarDados}" 
+                          update="btnNotif painelNotif @([id$=formClientes])" />
+
+        <!-- Ligação WebSocket em tempo real -->
+        <f:websocket channel="notificacoesChannel" onmessage="function(msg) { atualizarViaPush(); }" />
+		
+		
+         <p:menubar>
+            <p:menuitem value="Consultar Clientes" outcome="/app/clientes.xhtml" icon="pi pi-users"/>
+            
+            <p:menuitem value="Novo Cliente" outcome="/app/novo-cliente.xhtml" icon="pi pi-user-plus"
+                        rendered="#{loginBean.utilizador.admin}"/>
+
+            <f:facet name="options">
+                <p:commandButton id="btnNotif" type="button" 
+                                 icon="pi pi-bell" 
+                                 value="#{clienteBean.notificacoes.size()}"
+                                 styleClass="ui-button-warning" 
+                                 style="margin-right: 15px;"/>
+
+                <p:overlayPanel id="painelNotif" for="btnNotif" style="width:350px">
+                    <h4>Notificações Recentes</h4>
+                    <p:dataList value="#{clienteBean.notificacoes}" var="n" emptyMessage="Sem novas notificações.">
+                        <h:outputText value="#{n.mensagem}" />
+                    </p:dataList>
+                    <p:commandButton value="Marcar como lidas" 
+                                     action="#{clienteBean.limparNotificacoes}" 
+                                     update="btnNotif painelNotif"
+                                     rendered="#{not empty clienteBean.notificacoes}"
+                                     style="margin-top:10px; width:100%;"/>
+                </p:overlayPanel>
+
+                <span style="margin-right:15px;">
+                    <strong>#{loginBean.utilizador.nome}</strong> (#{loginBean.utilizador.perfil})
+                </span>
+                <p:commandButton value="Sair" action="#{loginBean.logout}" icon="pi pi-sign-out" ajax="false"/>
+            </f:facet>
+        </p:menubar>
+    </h:form>
+
+    <div style="padding: 20px;">
+        <ui:insert name="conteudo"/>
+    </div>
+</h:body>
+</html>

@@ -1,0 +1,12 @@
+/home/rui/MyJava/programas/eclipse_2025/eclipse/LoginOAuth2GestaoClientes/src/main/java/gestao/bean/ClienteBean.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/LoginOAuth2GestaoClientes/src/main/java/gestao/bean/LoginBean.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/LoginOAuth2GestaoClientes/src/main/java/gestao/jms/ClienteNotificacaoMDB.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/LoginOAuth2GestaoClientes/src/main/java/gestao/jms/NotificacaoBuffer.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/LoginOAuth2GestaoClientes/src/main/java/gestao/model/Cliente.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/LoginOAuth2GestaoClientes/src/main/java/gestao/model/Notificacao.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/LoginOAuth2GestaoClientes/src/main/java/gestao/model/Utilizador.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/LoginOAuth2GestaoClientes/src/main/java/gestao/model/UtilizadorSessao.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/LoginOAuth2GestaoClientes/src/main/java/gestao/notasProjeto/ConfiguracaoNecessariaParaAuth.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/LoginOAuth2GestaoClientes/src/main/java/gestao/security/AuthFilter.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/LoginOAuth2GestaoClientes/src/main/java/gestao/security/OAuthCallbackServlet.java
+/home/rui/MyJava/programas/eclipse_2025/eclipse/LoginOAuth2GestaoClientes/src/main/java/gestao/service/ClienteService.java

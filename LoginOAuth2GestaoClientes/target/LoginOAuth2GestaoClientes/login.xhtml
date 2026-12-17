@@ -1,0 +1,34 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html" 
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core">
+
+<h:head>
+    <title>Login - Gestão de Clientes</title>
+</h:head>
+<h:body style="display:flex; justify-content:center; align-items:center; height:100vh; background:#f4f4f4;">
+    <h:form>
+        <p:panel header="Acesso ao Sistema" style="width: 380px; text-align:center;">
+            <p:messages showDetail="true" />
+            
+            <p:commandButton value="Entrar com Google (OAuth 2.0)" 
+                             icon="pi pi-google" 
+                             action="#{loginBean.iniciarLoginOAuth}" 
+                             ajax="false"
+                             styleClass="ui-button-danger" 
+                             style="width:100%; margin-bottom: 15px;"/>
+
+            <p:divider align="center">ou modo de teste rápido</p:divider>
+
+            <p:commandButton value="Entrar como ADMIN" 
+                             action="#{loginBean.loginSimulado('ADMIN')}" 
+                             style="width:100%; margin-bottom: 8px;"/>
+            <p:commandButton value="Entrar como FUNCIONÁRIO" 
+                             action="#{loginBean.loginSimulado('FUNCIONARIO')}" 
+                             styleClass="ui-button-secondary" 
+                             style="width:100%;"/>
+        </p:panel>
+    </h:form>
+</h:body>
+</html>
