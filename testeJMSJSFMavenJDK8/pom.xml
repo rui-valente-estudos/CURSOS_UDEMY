@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>testeJMSJSFMavenJDK8</groupId>
+    <artifactId>testeJMSJSFMavenJDK8</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>war</packaging>
+ 	<name>testeJMSJSFMavenJDK8</name>
+ 	
+    <properties>      
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+    
+<dependencies>
+    <!-- API Completa do Java EE 8 (inclui JSF 2.3, JMS 2.0, EJB 3.2, JPA e CDI 1.1) -->
+        <dependency>
+            <groupId>javax</groupId>
+            <artifactId>javaee-api</artifactId>
+            <version>8.0</version>
+            <scope>provided</scope>
+        </dependency>
+        
+         <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+           <version>5.1.26</version>
+        </dependency>
+        
+             <dependency>
+            <groupId>org.primefaces</groupId>
+            <artifactId>primefaces</artifactId>
+             <version>6.0</version>
+            <scope>compile</scope>
+	</dependency>
+        
+         <dependency>
+            <groupId>org.primefaces.themes</groupId>
+            <artifactId>all-themes</artifactId>
+            <version>1.1.0</version>
+            <scope>compile</scope>
+        </dependency>
+                
+</dependencies>
+
+   <build>
+ <finalName>testeJMSJSFMavenJDK8</finalName>
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-war-plugin</artifactId>
+            <version>3.3.2</version>
+            <configuration>
+                <!-- Garante que o web.xml seja usado e não falhe se estiver ausente -->
+                <failOnMissingWebXml>false</failOnMissingWebXml>
+            </configuration>
+        </plugin>
+    </plugins>
+</build>
+    
+</project>

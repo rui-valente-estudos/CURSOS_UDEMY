@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jboss-web xmlns="http://www.jboss.com/xml/ns/javaee"
+           xmlns:xsi="http://w3.org"
+           xsi:schemaLocation="http://www.jboss.com/xml/ns/javaee http://jboss.org"
+           version="14.1">
+
+    <!-- Define a URL raiz (Context Root) da aplicação no WildFly -->
+    <context-root>/enviar</context-root>
+
+    <!-- Descomente a linha abaixo se utilizar um domínio de segurança (Security Domain) -->
+    <!-- <security-domain>other</security-domain> -->
+
+</jboss-web>
