@@ -1,0 +1,114 @@
+pipeline {
+    agent any
+
+    environment {
+        AWS_ENDPOINT_URL = 'http://floci:4566'
+        AWS_REGION       = 'us-east-1'
+        EB_APP_NAME      = 'jms-jsf'
+        EB_ENV_NAME      = 'jms-jsf-env'
+        S3_BUCKET        = 'bucket-elasticbeanstalk-local'
+        VERSION_LABEL    = "v-${env.BUILD_NUMBER}"
+    }
+
+    stages {
+        stage('1. Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('2. Testes Unitários (JDK 8)') {
+            agent {
+                docker {
+                    image 'maven:3.8-eclipse-temurin-8'
+                    args '-v $HOME/.m2:/root/.m2'
+                    reuseNode true
+                }
+            }
+            steps {
+                dir('testeJMSJSFMavenJDK8') {
+                    echo 'A compilar e a correr testes JUnit em Java 8...'
+                    sh 'mvn clean test'
+                }
+            }
+            post {
+                always {
+                    junit allowEmptyResults: true, testResults: 'testeJMSJSFMavenJDK8/target/surefire-reports/*.xml'
+                }
+            }
+        }
+
+        stage('3. Empacotar .WAR') {
+            agent {
+                docker {
+                    image 'maven:3.8-eclipse-temurin-8'
+                    args '-v $HOME/.m2:/root/.m2'
+                    reuseNode true
+                }
+            }
+            steps {
+                dir('testeJMSJSFMavenJDK8') {
+                    echo 'A gerar o ficheiro .war...'
+                    sh 'mvn package -DskipTests'
+                }
+            }
+        }
+
+        stage('4. Teste Local no Tomcat (Porta 8283)') {
+            steps {
+                dir('testeJMSJSFMavenJDK8') {
+                    echo 'A validar arranque do WAR no Tomcat 8.5 + JDK 8 na porta 8283...'
+                    sh """
+                        docker build -t teste-war-java8:${env.BUILD_NUMBER} .
+                        docker run -d --name tomcat-teste -p 8283:8080 teste-war-java8:${env.BUILD_NUMBER}
+                        sleep 10
+                        docker ps | grep tomcat-teste
+                    """
+                }
+            }
+            post {
+                always {
+                    sh 'docker stop tomcat-teste || true && docker rm tomcat-teste || true'
+                }
+            }
+        }
+
+        stage('5. Deploy no Floci (S3 + Elastic Beanstalk)') {
+            steps {
+                dir('testeJMSJSFMavenJDK8') {
+                    script {
+                        withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-credentials']]) {
+                            sh """
+                                aws s3 mb s3://${S3_BUCKET} --region ${AWS_REGION} || true
+                                aws elasticbeanstalk create-application --application-name ${EB_APP_NAME} --region ${AWS_REGION} || true
+                                aws elasticbeanstalk create-environment --application-name ${EB_APP_NAME} --environment-name ${EB_ENV_NAME} --solution-stack-name "64bit Amazon Linux 2023 v4.3.0 running Docker" --region ${AWS_REGION} || true
+
+                                zip -r app-bundle-${VERSION_LABEL}.zip Dockerfile target/*.war
+                                aws s3 cp app-bundle-${VERSION_LABEL}.zip s3://${S3_BUCKET}/${EB_APP_NAME}/app-bundle-${VERSION_LABEL}.zip --region ${AWS_REGION}
+
+                                aws elasticbeanstalk create-application-version \
+                                    --application-name ${EB_APP_NAME} \
+                                    --version-label ${VERSION_LABEL} \
+                                    --source-bundle S3Bucket="${S3_BUCKET}",S3Key="${EB_APP_NAME}/app-bundle-${VERSION_LABEL}.zip" \
+                                    --region ${AWS_REGION}
+
+                                aws elasticbeanstalk update-environment \
+                                    --application-name ${EB_APP_NAME} \
+                                    --environment-name ${EB_ENV_NAME} \
+                                    --version-label ${VERSION_LABEL} \
+                                    --region ${AWS_REGION}
+                            """
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            sh 'rm -f testeJMSJSFMavenJDK8/app-bundle-*.zip'
+            sh 'docker image prune -f'
+        }
+    }
+}
